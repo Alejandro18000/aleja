@@ -1,6 +1,7 @@
 /**
  * ChaptersModal.js
- * Modal interactivo con el índice de capítulos.
+ * Tarjetón marcapáginas en papel algodón 300 g con cinta de seda vino-rosa
+ * que se desliza suavemente sobre el escritorio sin ocultarlo.
  */
 
 import { chapters } from '../chapters/chaptersData.js';
@@ -14,7 +15,7 @@ export class ChaptersModal {
   createDom() {
     this.overlay = document.createElement('div');
     this.overlay.className = 'chapters-modal-overlay';
-    
+
     let chaptersHtml = '';
     chapters.forEach(ch => {
       chaptersHtml += `
@@ -30,13 +31,16 @@ export class ChaptersModal {
     });
 
     this.overlay.innerHTML = `
-      <div class="chapters-modal-container aleja-modal">
-        <div class="modal-header">
-          <h3>Índice de Capítulos</h3>
-          <button class="modal-close-btn" title="Cerrar">&times;</button>
-        </div>
-        <div class="modal-list">
-          ${chaptersHtml}
+      <div class="chapters-modal-container aleja-modal" role="dialog" aria-modal="true" aria-label="Índice de capítulos">
+        <div class="bookmark-ribbon-tab" aria-hidden="true"></div>
+        <div class="bookmark-paper-frame">
+          <div class="modal-header">
+            <h3>Índice de Capítulos</h3>
+            <button class="modal-close-btn" type="button" title="Cerrar">&times;</button>
+          </div>
+          <div class="modal-list">
+            ${chaptersHtml}
+          </div>
         </div>
       </div>
     `;

@@ -118,6 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (current >= totalPages - 1) return;
       isFlipping = true;
       flipLockUntil = Date.now() + (isMobile() ? 650 : 800);
+      setTimeout(() => audioController.playFlipSound(), 50);
       pageFlip.flipNext();
     };
 
@@ -127,6 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (current <= 0) return;
       isFlipping = true;
       flipLockUntil = Date.now() + (isMobile() ? 650 : 800);
+      setTimeout(() => audioController.playFlipSound(), 50);
       pageFlip.flipPrev();
     };
 
@@ -136,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (target === current) return;
       isFlipping = true;
       flipLockUntil = Date.now() + (isMobile() ? 700 : 850);
+      setTimeout(() => audioController.playFlipSound(), 50);
       pageFlip.flip(target);
     };
 
@@ -278,7 +281,6 @@ document.addEventListener('DOMContentLoaded', () => {
       lastPageIndex = pageIndex;
       isFlipping = false;
       flipLockUntil = Date.now() + 150;
-      audioController.playFlipSound();
       updateNav(pageIndex);
 
       if (silkRibbonEl) {

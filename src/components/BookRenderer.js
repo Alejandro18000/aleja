@@ -147,7 +147,7 @@ export class BookRenderer {
     return `
       <div class="toc-container">
         <div class="editorial-header">
-          <div class="editorial-ornament">🩺 🌿 🤍</div>
+          <div class="editorial-ornament">— ✦ —</div>
           <h2 class="editorial-title">${data.title}</h2>
           <div class="editorial-divider aleja-divider"></div>
         </div>
@@ -182,13 +182,13 @@ export class BookRenderer {
   renderUpcomingBirthdaySlot(data) {
     return `
       <div class="upcoming-slot-container">
-        <div class="slot-motif">🎂 ✨ 💌</div>
+        <div class="slot-motif">— ✦ —</div>
         <h3 class="slot-title">${data.title}</h3>
         <div class="editorial-divider aleja-divider"></div>
         <div class="slot-card">
           <p class="slot-note">${data.note}</p>
           <div class="slot-countdown-stamp">
-            <span>✨ Capítulo Reservado para el Autor ✨</span>
+            <span>Capítulo Reservado para el Autor</span>
           </div>
         </div>
       </div>
@@ -233,7 +233,7 @@ export class BookRenderer {
     return `
       <div class="showcase-container aleja-showcase">
         <div class="showcase-header">
-          <div class="editorial-ornament">🩺 🌿 🤍</div>
+          <div class="editorial-ornament">— ✦ —</div>
           <h2 class="showcase-title">${data.title}</h2>
           <p class="showcase-subtitle">${data.subtitle}</p>
         </div>
@@ -258,13 +258,10 @@ export class BookRenderer {
   }
 
   renderHolidayChapter(data) {
-    const isChristmas = data.holidayType === 'christmas';
     return `
       <div class="holiday-card-container ${data.holidayType} aleja-holiday">
         <div class="holiday-motif-top">
-          ${isChristmas 
-            ? '<span>🎀</span><span>🎄</span><span>✨</span><span>🎁</span><span>🎀</span>' 
-            : '<span>🍇</span><span>✨</span><span>🍾</span><span>✨</span><span>🌟</span>'}
+          <span>— ✦ —</span>
         </div>
 
         <h3 class="holiday-title">${data.title}</h3>
@@ -275,7 +272,6 @@ export class BookRenderer {
             ${data.placeholderText}
           </p>
           <div class="holiday-signature-space aleja-sig">
-            <span class="holiday-feather-icon">💌</span>
             <span class="holiday-author-line">Te quiero con todo mi corazón</span>
           </div>
         </div>
@@ -290,7 +286,7 @@ export class BookRenderer {
   renderEpilogueUpcoming(data) {
     return `
       <div class="epilogue-upcoming-screen">
-        <div class="upcoming-ornament">🤍 📖 🤍</div>
+        <div class="upcoming-ornament">— ✦ —</div>
         <h3 class="upcoming-title">${data.title}</h3>
         <h4 class="upcoming-subtitle aleja-sub">${data.subtitle}</h4>
         <div class="editorial-divider aleja-divider"></div>
