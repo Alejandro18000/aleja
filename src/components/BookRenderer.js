@@ -1,9 +1,11 @@
 /**
  * BookRenderer.js
- * Genera el HTML editorial y artístico del libro interactivo.
+ * Motor editorial de Libro Aleja:
+ * arquitectura de doble página con papel algodón francés, acuarelas gouache integradas sin recuadros
+ * opacos, tipografía manuscrita en tinta natural y ajuste armónico alrededor de cada ramo botánico.
  */
 
-import { bookMetadata, chapters, bookPages, asset } from '../chapters/chaptersData.js';
+import { bookMetadata, manuscriptLetter, chapters, bookPages } from '../chapters/chaptersData.js';
 
 export class BookRenderer {
   constructor(containerId) {
@@ -14,16 +16,12 @@ export class BookRenderer {
     if (!this.container) return;
     this.container.innerHTML = '';
 
-    // Portada en Cuero Rosa Antiguo / Vino y Oro Rosa
     this.container.appendChild(this.createFrontCover());
 
-    // Páginas interiores
     bookPages.forEach((pageData) => {
-      const pageEl = this.createPageElement(pageData);
-      this.container.appendChild(pageEl);
+      this.container.appendChild(this.createPageElement(pageData));
     });
 
-    // Contratapa
     this.container.appendChild(this.createBackCover());
   }
 
@@ -36,6 +34,8 @@ export class BookRenderer {
       <div class="linen-sheen-layer"></div>
 
       <div class="cover-medallion-content">
+        <span class="cover-edition-kicker">${bookMetadata.editionLabel}</span>
+
         <div class="cover-oval-medallion-slot">
           <div class="cover-heart-emblem" aria-hidden="true">
             <svg viewBox="0 0 64 26" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -45,14 +45,19 @@ export class BookRenderer {
           <h1 class="cover-gold-title aleja-title">${bookMetadata.title}</h1>
           <div class="cover-gold-divider aleja-divider"></div>
           <p class="cover-gold-subtitle">${bookMetadata.subtitle}</p>
-          <p class="cover-gold-tagline aleja-tagline">«${bookMetadata.dedication}»</p>
         </div>
 
         <div class="cover-lower-action-slot">
+          <div class="cover-monogram-seal">
+            <span class="monogram-letters">${bookMetadata.monogram}</span>
+            <span class="monogram-years">${bookMetadata.coverYears}</span>
+          </div>
+
           <button class="btn-open-book cover-open-btn" id="btn-start-book" type="button">
-            <span>Abrir tomo</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <polyline points="9 18 15 12 9 6"></polyline>
+            <span>${bookMetadata.coverOpenLabel}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </button>
         </div>
@@ -70,255 +75,267 @@ export class BookRenderer {
       <div class="linen-sheen-layer"></div>
 
       <div class="cover-medallion-content back">
+        <span class="colophon-route">${bookMetadata.colophonPlace}</span>
+
         <div class="cover-oval-medallion-slot is-back">
-          <div class="cover-gold-title aleja-title is-back">${bookMetadata.title}</div>
-          <div class="cover-gold-divider aleja-divider"></div>
-          <div class="cover-gold-subtitle">${bookMetadata.subtitle}</div>
-          <div class="cover-formula-motto">${bookMetadata.dedication ? `«${bookMetadata.dedication}»` : ''}</div>
+          <p class="colophon-dedication">«${bookMetadata.dedication}»</p>
+          <div class="cover-gold-divider aleja-divider is-short"></div>
+          <span class="monogram-letters">${bookMetadata.monogram}</span>
         </div>
+
+        <p class="colophon-credits">${bookMetadata.colophonNote}</p>
       </div>
     `;
     return div;
   }
 
-  getGouacheForPage(data) {
-    switch (data.pageNumber) {
-      case 1:
-        return 'images/aleja_gouache_01.webp';
-      case 2:
-      case 3:
-        return 'images/aleja_gouache_03.webp';
-      case 4:
-      case 7:
-        return 'images/aleja_gouache_02.webp';
-      case 8:
-      case 9:
-      case 10:
-      case 11:
-        return 'images/aleja_gouache_04.webp';
-      case 12:
-        return 'images/aleja_gouache_05.webp';
-      default:
-        return '';
-    }
-  }
-
   createPageElement(data) {
     const page = document.createElement('div');
-    page.className = 'page page-parchment aleja-parchment';
+    const sideClass = data.side === 'verso' ? 'page-verso' : 'page-recto';
+    const parchmentClass = `parchment-${data.parchmentVariant || 'a'}`;
+    const layoutClass = `layout-${data.gouacheLayout || 'tr_bl'}`;
+    page.className = `page page-cotton page-parchment ${sideClass} ${parchmentClass} ${layoutClass} page-num-${data.pageNumber} tpl-${data.type}`;
     page.setAttribute('data-page-num', data.pageNumber);
 
-    let innerContent = '';
+    let bodyHtml = '';
     switch (data.type) {
+      case 'ex_libris':
+        bodyHtml = this.renderExLibris(data);
+        break;
       case 'table_of_contents':
-        innerContent = this.renderTableOfContents(data);
+        bodyHtml = this.renderTableOfContents(data);
         break;
-      case 'chapter_header':
-        innerContent = this.renderChapterHeader(data);
+      case 'reserved_plate':
+        bodyHtml = this.renderReservedPlate(data);
         break;
-      case 'upcoming_birthday_slot':
-        innerContent = this.renderUpcomingBirthdaySlot(data);
+      case 'manuscript_letter_plate':
+        bodyHtml = this.renderManuscriptLetterPlate(data);
         break;
-      case 'illuminated_letter_aleja':
-        innerContent = this.renderIlluminatedLetterAleja(data);
+      case 'poetic_chapter_plate':
+        bodyHtml = this.renderPoeticChapterPlate(data);
         break;
-      case 'master_art_showcase':
-        innerContent = this.renderMasterArtShowcase(data);
-        break;
-      case 'holiday_chapter':
-        innerContent = this.renderHolidayChapter(data);
-        break;
-      case 'epilogue_upcoming':
-        innerContent = this.renderEpilogueUpcoming(data);
+      case 'chapter_prose':
+        bodyHtml = this.renderChapterProse(data);
         break;
       default:
-        innerContent = `<div class="page-content-padding">Página ${data.pageNumber}</div>`;
+        bodyHtml = `<div class="editorial-sheet"></div>`;
     }
 
-    if (data.type === 'illuminated_letter_aleja' || data.type === 'manuscript_folio') {
-      page.className = 'page page-parchment page-folio-wrapper';
-      page.innerHTML = innerContent;
-    } else {
-      const gouacheImg = this.getGouacheForPage(data);
-      page.innerHTML = `
-        ${gouacheImg ? `<img src="${asset(gouacheImg)}" alt="" class="aleja-gouache-backdrop" loading="eager" />` : ''}
-        <div class="page-parchment-border aleja-border"></div>
-        <div class="page-inner-scroll">
-          ${innerContent}
-        </div>
-        <div class="page-footer-number">— ${data.pageNumber} —</div>
-      `;
-    }
+    const folioStr = String(data.pageNumber).padStart(2, '0');
+    const gouacheHtml = data.gouacheArt
+      ? `<img src="${data.gouacheArt}" alt="" class="aleja-painted-scene" loading="eager" />`
+      : '';
+
+    page.innerHTML = `
+      <div class="cotton-paper-grain" aria-hidden="true"></div>
+      <div class="aleja-gouache-stage" aria-hidden="true">${gouacheHtml}</div>
+      <div class="spine-gutter-shadow" aria-hidden="true"></div>
+      <div class="editorial-sheet">
+        ${bodyHtml}
+        <footer class="sheet-folio-bar">
+          <span class="folio-number">${folioStr}</span>
+        </footer>
+      </div>
+    `;
+
     return page;
   }
 
-  renderTableOfContents(data) {
-    let itemsHtml = '';
-    chapters.forEach(ch => {
-      itemsHtml += `
-        <button class="toc-item-row chapter-item-btn" data-target-page="${ch.targetPage}">
-          <span class="toc-roman aleja-roman">${ch.numberRoman}</span>
-          <div class="toc-info">
-            <span class="toc-title">${ch.title}</span>
-            <span class="toc-desc">${ch.description}</span>
-          </div>
-          <span class="toc-dots"></span>
-          <span class="toc-page-num">${ch.isUpcoming ? 'Pronto' : ch.targetPage}</span>
-        </button>
-      `;
-    });
-
+  renderExLibris(data) {
     return `
-      <div class="toc-container">
-        <div class="editorial-header">
-          <div class="editorial-ornament">— ✦ —</div>
-          <h2 class="editorial-title">${data.title}</h2>
-          <div class="editorial-divider aleja-divider"></div>
-        </div>
-        <div class="toc-list">
-          ${itemsHtml}
-        </div>
-        <div class="toc-quote-footer">
-          «Lo más valioso que me llevo del colegio fue haberte conocido. Tu felicidad siempre será la mía.»
-        </div>
-      </div>
-    `;
-  }
+      <div class="ex-libris-layout">
+        <span class="editorial-kicker">${data.kicker}</span>
 
-  renderChapterHeader(data) {
-    return `
-      <div class="chapter-header-screen">
-        <div class="alchemy-symbol-badge">
-          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#e07a5f" stroke-width="1.8">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        <div class="ex-libris-pulse-ornament" aria-hidden="true">
+          <svg viewBox="0 0 120 26" fill="none">
+            <path d="M6 14 H36 L43 7 L49 20 L55 5 L61 18 L66 14 H114" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
           </svg>
         </div>
-        <div class="editorial-roman aleja-roman">${data.roman}</div>
-        <h2 class="chapter-main-title">${data.title}</h2>
-        <h3 class="chapter-subtitle aleja-sub">${data.subtitle}</h3>
-        <div class="editorial-divider aleja-divider"></div>
-        <p class="chapter-poetic-quote">${data.quote}</p>
-        <div class="chapter-feature-badge aleja-badge-pill">${data.badge}</div>
+
+        <div class="ex-libris-monogram-line">
+          <span class="seal-top">${data.stampTop}</span>
+          <strong class="seal-monogram">${bookMetadata.monogram}</strong>
+          <span class="seal-bottom">${data.stampBottom}</span>
+        </div>
+
+        <blockquote class="ex-libris-epigraph">
+          ${data.quote}
+        </blockquote>
       </div>
     `;
   }
 
-  renderUpcomingBirthdaySlot(data) {
+  renderTableOfContents(data) {
+    const listHtml = chapters.map((ch) => {
+      const pageStr = String(ch.targetPage).padStart(2, '0');
+      return `
+        <button class="toc-editorial-item chapter-item-btn" type="button" data-target-page="${ch.targetPage}">
+          <span class="toc-ch-roman">${ch.numberRoman}</span>
+          <span class="toc-ch-body">
+            <span class="toc-ch-name">${ch.title}</span>
+            <span class="toc-ch-sub">${ch.description}</span>
+          </span>
+          <span class="toc-ch-rule"></span>
+          <span class="toc-ch-folio">${ch.isUpcoming ? `${data.upcomingBadge || 'Pronto'} · ${pageStr}` : pageStr}</span>
+        </button>
+      `;
+    }).join('');
+
     return `
-      <div class="upcoming-slot-container">
-        <div class="slot-motif">— ✦ —</div>
-        <h3 class="slot-title">${data.title}</h3>
-        <div class="editorial-divider aleja-divider"></div>
-        <div class="slot-card">
-          <p class="slot-note">${data.note}</p>
-          <div class="slot-countdown-stamp">
-            <span>Capítulo Reservado para el Autor</span>
+      <div class="toc-kinfolk-layout">
+        <header class="toc-header-block">
+          <span class="editorial-kicker">${data.kicker}</span>
+          <h2 class="toc-display-title">${data.title}</h2>
+          <p class="toc-display-subtitle">${data.subtitle}</p>
+        </header>
+
+        <nav class="toc-items-stack" aria-label="Índice de capítulos">
+          ${listHtml}
+        </nav>
+      </div>
+    `;
+  }
+
+  renderReservedPlate(data) {
+    return `
+      <div class="plate-layout plate-reserved">
+        <header class="plate-top-meta">
+          <span class="plate-ch-tag">${data.chapterRoman}</span>
+          <span class="plate-archive-id">${data.archiveCode}</span>
+        </header>
+
+        <div class="plate-stage">
+          <div class="reserved-deboss-mount">
+            <div class="reserved-empty-well">
+              <span class="archival-corner ac-tl is-empty"></span>
+              <span class="archival-corner ac-tr is-empty"></span>
+              <span class="archival-corner ac-bl is-empty"></span>
+              <span class="archival-corner ac-br is-empty"></span>
+
+              <div class="reserved-center-emblem" aria-hidden="true">
+                <svg viewBox="0 0 56 56" fill="none">
+                  <rect x="8" y="14" width="40" height="28" rx="3" stroke="currentColor" stroke-width="1.15" stroke-dasharray="3 3"/>
+                  <path d="M10 16 L28 30 L46 16" stroke="currentColor" stroke-width="1"/>
+                </svg>
+                <span class="reserved-plus-hint">${data.reservedTitle}</span>
+              </div>
+            </div>
+
+            <p class="reserved-official-caption">«${data.reservedCaption}»</p>
+          </div>
+
+          <div class="cinema-ticket-stub" aria-hidden="true">
+            <div class="ticket-perforation left"></div>
+            <div class="ticket-inner">
+              <span class="ticket-kicker">${data.ticketTop}</span>
+              <span class="ticket-main">${data.ticketBottom}</span>
+            </div>
+            <div class="ticket-perforation right"></div>
           </div>
         </div>
       </div>
     `;
   }
 
-  renderIlluminatedLetterAleja(data) {
-    const isLeft = data.part === 1 || data.pageNumber === 5;
-    const imgSrc = isLeft ? 'images/carta_aleja_p5.webp' : 'images/carta_aleja_p6.webp';
-    const fallbackSrc = isLeft ? 'images/carta_aleja_p5.jpg' : 'images/carta_aleja_p6.jpg';
-    const folioTitle = isLeft ? 'Cartica para Alejita · Folio I' : 'Cartica para Alejita · Folio II';
+  renderManuscriptLetterPlate(data) {
+    const imgSrc = manuscriptLetter?.image || '';
+    const caption = manuscriptLetter?.caption || '';
 
     return `
-      <div class="manuscript-folio-spread ${isLeft ? 'folio-left' : 'folio-right'}">
-        <div class="folio-image-wrapper clean-photo-frame" data-full-img="${asset(data.highres || 'images/carta_alejita.png')}" data-caption="Cartica para Alejita: Vocación de Cuidado, Medicina y Amistad Verdadera (2814 × 1536 px)">
-          <picture>
-            <source srcset="${asset(imgSrc)}" type="image/webp">
-            <img src="${asset(fallbackSrc)}" alt="${folioTitle}" class="manuscript-plate-img" loading="eager" />
-          </picture>
-          
-          <!-- Sombra del lomo (gutter) para realismo tridimensional -->
-          <div class="folio-gutter-shadow ${isLeft ? 'gutter-right' : 'gutter-left'}"></div>
-          
-          <!-- Botón refinado de aumento de manuscrito -->
-          <div class="folio-zoom-hint aleja-zoom-hint" title="Toca para ampliar al 100% en alta resolución">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              <line x1="11" y1="8" x2="11" y2="14"></line>
-              <line x1="8" y1="11" x2="14" y2="11"></line>
+      <div class="plate-layout plate-manuscript-aleja">
+        <header class="plate-top-meta is-right-biased">
+          <span class="plate-ch-tag">${data.chapterRoman}</span>
+          <span class="plate-archive-id">${data.archiveCode}</span>
+        </header>
+
+        <div class="codex-miniature-stage aleja-letter-stage">
+          <div class="codex-parchment-mount clean-photo-frame" data-open-manuscript="clean" title="${data.zoomHint}">
+            <div class="codex-miniature-viewport">
+              <img src="${imgSrc}" alt="${caption}" class="codex-miniature-img" loading="eager" />
+              <div class="photo-emulsion-sheen"></div>
+              <span class="photo-magnify-pill" aria-hidden="true">${data.zoomHint}</span>
+            </div>
+            <div class="codex-mount-caption-bar">
+              <span class="codex-date-label">${data.dateLabel}</span>
+            </div>
+          </div>
+
+          <div class="codex-ink-actions aleja-ink-actions">
+            <button type="button" class="ink-action-link is-primary" data-open-manuscript="clean">
+              <span>✦ ${data.ctaPrimary}</span>
+            </button>
+            <span class="ink-action-sep" aria-hidden="true">·</span>
+            <button type="button" class="ink-action-link" data-open-manuscript="loupe">
+              <span>${data.ctaLoupe}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderPoeticChapterPlate(data) {
+    return `
+      <div class="plate-layout plate-poetic-verso">
+        <header class="plate-top-meta">
+          <span class="plate-ch-tag">${data.chapterRoman}</span>
+          <span class="plate-archive-id">${data.archiveCode}</span>
+        </header>
+
+        <div class="poetic-verso-center">
+          <div class="poetic-emblem-rule" aria-hidden="true">✦</div>
+          <h2 class="poetic-verso-title">${data.plateTitle}</h2>
+          <p class="poetic-verso-subtitle">${data.plateSubtitle}</p>
+          <div class="aleja-ink-divider" aria-hidden="true">
+            <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
+              <path d="M2 7.5 Q24 3.8, 48 6.4 T94 5.2 Q103 4.8, 108 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity="0.65"/>
             </svg>
-            <span>Ver HD</span>
           </div>
-
-          <div class="folio-footer-indicator">— ${data.pageNumber} —</div>
+          <blockquote class="poetic-verso-quote">${data.plateQuote}</blockquote>
+          <span class="poetic-verso-stamp">${data.plateStamp}</span>
         </div>
       </div>
     `;
   }
 
-  renderMasterArtShowcase(data) {
-    return `
-      <div class="showcase-container aleja-showcase">
-        <div class="showcase-header">
-          <div class="editorial-ornament">— ✦ —</div>
-          <h2 class="showcase-title">${data.title}</h2>
-          <p class="showcase-subtitle">${data.subtitle}</p>
-        </div>
+  renderChapterProse(data) {
+    const paragraphsHtml = data.paragraphs.map((text, idx) => {
+      const cls = idx === 0
+        ? 'prose-paragraph has-dropcap'
+        : `prose-paragraph${idx === 1 ? ' is-second-para' : ''}`;
+      return `<p class="${cls}">${text}</p>`;
+    }).join('');
 
-        <div class="clean-photo-frame showcase-frame aleja-frame" data-full-img="${asset(data.image || 'images/carta_alejita.png')}" data-caption="${data.caption}">
-          <img src="${asset(data.image || 'images/carta_alejita.png')}" alt="${data.caption}" class="showcase-img" />
-          <div class="showcase-lens-hint aleja-hint">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <span>Examinar Lámina Completa en HD (2814 × 1536 px)</span>
+    const compactClass = data.isCompactProse ? 'is-compact-prose' : '';
+
+    return `
+      <article class="prose-editorial-layout ${compactClass}">
+        <header class="prose-running-head">
+          <span>${data.runningHead}</span>
+        </header>
+
+        <div class="prose-flow-wrap">
+          <div class="aleja-corner-wrap" aria-hidden="true"></div>
+
+          <div class="prose-title-group">
+            <span class="prose-chapter-label">${data.roman}</span>
+            <h2 class="prose-chapter-heading">${data.title}</h2>
+            ${data.subtitle ? `<p class="prose-chapter-song-sub">${data.subtitle}</p>` : ''}
+            <div class="aleja-ink-divider" aria-hidden="true">
+              <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
+                <path d="M2 7.5 Q24 3.8, 48 6.4 T94 5.2 Q103 4.8, 108 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity="0.65"/>
+                <path d="M12 9.2 Q36 7.8, 66 8.4" stroke="currentColor" stroke-width="0.65" stroke-linecap="round" opacity="0.32"/>
+              </svg>
+            </div>
           </div>
+
+          ${paragraphsHtml}
         </div>
 
-        <div class="showcase-essay-block aleja-essay">
-          <p class="essay-p"><strong>Vocación y Cuidado:</strong> Esta carta ilustrada reúne los símbolos del camino médico y humano de Alejita: el estetoscopio, el ritmo cardíaco, la empatía y la dedicación incansable a los demás.</p>
-          <p class="essay-p"><strong>Amistad Incondicional:</strong> Desde los días compartidos en el colegio hasta hoy, una complicidad forjada en los momentos difíciles y en las mayores alegrías. «Tu felicidad siempre será la mía».</p>
+        <div class="prose-footer-vignette has-painted-scene">
+          ${data.closingSign ? `<p class="prose-closing-signature">${data.closingSign}</p>` : ''}
         </div>
-      </div>
-    `;
-  }
-
-  renderHolidayChapter(data) {
-    return `
-      <div class="holiday-card-container ${data.holidayType} aleja-holiday">
-        <div class="holiday-motif-top">
-          <span>— ✦ —</span>
-        </div>
-
-        <h3 class="holiday-title">${data.title}</h3>
-        <h4 class="holiday-salutation aleja-sub">${data.greeting}</h4>
-
-        <div class="holiday-parchment-sheet">
-          <p class="holiday-text-content">
-            ${data.placeholderText}
-          </p>
-          <div class="holiday-signature-space aleja-sig">
-            <span class="holiday-author-line">Te quiero con todo mi corazón</span>
-          </div>
-        </div>
-
-        <div class="holiday-footer-ribbon aleja-ribbon-pill">
-          <span>${data.bannerText}</span>
-        </div>
-      </div>
-    `;
-  }
-
-  renderEpilogueUpcoming(data) {
-    return `
-      <div class="epilogue-upcoming-screen">
-        <div class="upcoming-ornament">— ✦ —</div>
-        <h3 class="upcoming-title">${data.title}</h3>
-        <h4 class="upcoming-subtitle aleja-sub">${data.subtitle}</h4>
-        <div class="editorial-divider aleja-divider"></div>
-        <p class="upcoming-note">${data.note}</p>
-        <div class="upcoming-footer-stamp">
-          <span>Para toda la vida</span>
-        </div>
-      </div>
+      </article>
     `;
   }
 }
