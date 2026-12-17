@@ -49,6 +49,12 @@ export class ChaptersModal {
       if (e.target === this.overlay) this.close();
     });
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.overlay.classList.contains('active')) {
+        this.close();
+      }
+    });
+
     this.overlay.querySelectorAll('.modal-chapter-item').forEach(item => {
       item.addEventListener('click', () => {
         const targetPage = parseInt(item.getAttribute('data-target-page'), 10);

@@ -33,29 +33,29 @@ export class BookRenderer {
     div.setAttribute('data-density', 'hard');
     div.innerHTML = `
       <div class="cover-antique-bg aleja-cover-bg"></div>
-      
-      <div class="cover-medallion-content">
-        <div class="cover-heart-ring">
-          <svg viewBox="0 0 100 100" class="ring-heart-svg">
-            <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(224, 122, 95, 0.7)" stroke-width="1.5" stroke-dasharray="4 2"/>
-            <path d="M50 30 C40 18, 20 22, 20 40 C20 60, 50 78, 50 78 C50 78, 80 60, 80 40 C80 22, 60 18, 50 30 Z" fill="none" stroke="rgba(224, 122, 95, 0.6)" stroke-width="1.8"/>
-          </svg>
-        </div>
+      <div class="linen-sheen-layer"></div>
 
-        <div class="cover-gold-badge aleja-badge">
-          <span class="cover-medical-icon">🩺 🤍 🩺</span>
+      <div class="cover-medallion-content">
+        <div class="cover-oval-medallion-slot">
+          <div class="cover-heart-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 14 H19 L23 7 L27 20 L32 4 L37 18 L41 14 H60" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+            </svg>
+          </div>
           <h1 class="cover-gold-title aleja-title">${bookMetadata.title}</h1>
           <div class="cover-gold-divider aleja-divider"></div>
           <p class="cover-gold-subtitle">${bookMetadata.subtitle}</p>
           <p class="cover-gold-tagline aleja-tagline">«${bookMetadata.dedication}»</p>
         </div>
-        
-        <button class="btn-open-book aleja-btn" id="btn-start-book">
-          <span>Abrir tomo</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
+
+        <div class="cover-lower-action-slot">
+          <button class="btn-open-book cover-open-btn" id="btn-start-book" type="button">
+            <span>Abrir tomo</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
       </div>
     `;
     return div;
@@ -67,9 +67,11 @@ export class BookRenderer {
     div.setAttribute('data-density', 'hard');
     div.innerHTML = `
       <div class="cover-antique-bg aleja-cover-bg back"></div>
+      <div class="linen-sheen-layer"></div>
+
       <div class="cover-medallion-content back">
-        <div class="cover-gold-badge aleja-badge">
-          <div class="cover-gold-title" style="font-size: 1.85rem;">${bookMetadata.title}</div>
+        <div class="cover-oval-medallion-slot is-back">
+          <div class="cover-gold-title aleja-title is-back">${bookMetadata.title}</div>
           <div class="cover-gold-divider aleja-divider"></div>
           <div class="cover-gold-subtitle">${bookMetadata.subtitle}</div>
           <div class="cover-formula-motto">${bookMetadata.dedication ? `«${bookMetadata.dedication}»` : ''}</div>

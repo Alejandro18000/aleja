@@ -14,9 +14,23 @@ import { Lightbox } from './components/Lightbox.js';
 import { ChaptersModal } from './components/ChaptersModal.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  const resolveAssetUrl = (relPath) => new URL(relPath, window.location.href).href;
+  const rootStyle = document.documentElement.style;
+  rootStyle.setProperty('--tex-desk', `url("${resolveAssetUrl('images/ambient_desk_aleja.webp')}")`);
+  rootStyle.setProperty('--tex-paper', `url("${resolveAssetUrl('images/paper_cotton_tile.webp')}")`);
+  rootStyle.setProperty('--cover-front', `url("${resolveAssetUrl('images/cover_aleja_front.webp')}")`);
+  rootStyle.setProperty('--cover-back', `url("${resolveAssetUrl('images/cover_aleja_back.webp')}")`);
+
   if (bookMetadata.title) {
     document.title = `${bookMetadata.title} · ${bookMetadata.subtitle}`;
   }
+
+  window.addEventListener('pointermove', (e) => {
+    const xPct = ((e.clientX / window.innerWidth) * 100).toFixed(1);
+    const yPct = ((e.clientY / window.innerHeight) * 100).toFixed(1);
+    rootStyle.setProperty('--light-x', `${xPct}%`);
+    rootStyle.setProperty('--light-y', `${yPct}%`);
+  }, { passive: true });
 
   // 1. Inicializar efecto afectivo de fondo
   const pulseEffect = new VitalPulseCanvas('petals-canvas');
@@ -32,27 +46,52 @@ document.addEventListener('DOMContentLoaded', () => {
     renderer.render();
 
     const bookEl = document.getElementById('flipbook');
-    const isMobile = window.innerWidth <= 768;
-    const baseWidth = isMobile ? 350 : 550;
-    const baseHeight = isMobile ? 382 : 600;
+    const bookChassisEl = document.getElementById('book-chassis');
+    const deskShadowEl = bookChassisEl?.querySelector('.book-desk-shadow');
+    const stackRightEl = document.getElementById('stack-right');
+    const silkRibbonEl = document.getElementById('silk-ribbon');
+    const isMobile = () => window.innerWidth <= 768;
+    const mobileInit = isMobile();
+    const baseWidth = mobileInit ? 350 : 480;
+    const baseHeight = mobileInit ? 450 : 620;
+
+    const updateChassisBounds = () => {
+      if (!bookChassisEl) return;
+      if (isMobile()) {
+        bookChassisEl.style.maxWidth = '';
+        bookChassisEl.style.maxHeight = '';
+        return;
+      }
+      const availH = Math.max(460, window.innerHeight - 108);
+      const availW = Math.max(360, window.innerWidth - 48);
+      const ratio = 480 / 620;
+      const fitW = Math.min(availW, availH * ratio, 540);
+      bookChassisEl.style.maxWidth = `${Math.floor(fitW)}px`;
+      bookChassisEl.style.maxHeight = `${Math.floor(availH)}px`;
+      if (bookEl) {
+        bookEl.style.maxHeight = `${Math.floor(availH)}px`;
+      }
+    };
+
+    updateChassisBounds();
 
     const pageFlip = new PageFlip(bookEl, {
       width: baseWidth,
       height: baseHeight,
       size: 'stretch',
-      minWidth: isMobile ? 290 : 360,
-      maxWidth: isMobile ? 480 : 660,
-      minHeight: isMobile ? 316 : 392,
-      maxHeight: isMobile ? Math.min(620, window.innerHeight - 80) : 780,
-      maxShadowOpacity: isMobile ? 0.3 : 0.45,
+      minWidth: mobileInit ? 290 : 340,
+      maxWidth: mobileInit ? 460 : 540,
+      minHeight: mobileInit ? 375 : 440,
+      maxHeight: mobileInit ? Math.min(620, window.innerHeight - 84) : Math.min(720, window.innerHeight - 108),
+      maxShadowOpacity: mobileInit ? 0.3 : 0.45,
       showCover: true,
       mobileScrollSupport: false,
       usePortrait: true,
       autoSize: true,
       drawShadow: true,
-      flippingTime: isMobile ? 600 : 750,
+      flippingTime: mobileInit ? 600 : 750,
       useMouseEvents: false,
-      disableFlipByClick: true
+      disableFlipByClick: false
     });
 
     pageFlip.loadFromHTML(document.querySelectorAll('#flipbook .page'));
@@ -78,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const current = pageFlip.getCurrentPageIndex();
       if (current >= totalPages - 1) return;
       isFlipping = true;
-      flipLockUntil = Date.now() + (isMobile ? 650 : 800);
+      flipLockUntil = Date.now() + (isMobile() ? 650 : 800);
       pageFlip.flipNext();
     };
 
@@ -87,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const current = pageFlip.getCurrentPageIndex();
       if (current <= 0) return;
       isFlipping = true;
-      flipLockUntil = Date.now() + (isMobile ? 650 : 800);
+      flipLockUntil = Date.now() + (isMobile() ? 650 : 800);
       pageFlip.flipPrev();
     };
 
@@ -96,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const current = pageFlip.getCurrentPageIndex();
       if (target === current) return;
       isFlipping = true;
-      flipLockUntil = Date.now() + (isMobile ? 700 : 850);
+      flipLockUntil = Date.now() + (isMobile() ? 700 : 850);
       pageFlip.flip(target);
     };
 
@@ -161,7 +200,50 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (clickX < rect.width * 0.45) safeFlipPrev();
     });
 
-    window.addEventListener('resize', () => { if (pageFlip) pageFlip.update(); });
+    const syncPhysicalChassis = (pageIndex) => {
+      if (!bookChassisEl || !bookEl) return;
+      const bx = bookEl.offsetLeft;
+      const by = bookEl.offsetTop;
+      const bw = bookEl.offsetWidth;
+      const bh = bookEl.offsetHeight;
+      if (!bw || !bh) return;
+
+      const isCoverFront = pageIndex === 0;
+      const isCoverBack = pageIndex >= totalPages - 1;
+      const progress = Math.max(0, Math.min(1, pageIndex / Math.max(1, totalPages - 1)));
+      const rightW = isCoverBack ? 0 : Math.max(4, Math.round(11 - progress * 7));
+
+      bookChassisEl.classList.toggle('is-cover-front', isCoverFront);
+      bookChassisEl.classList.toggle('is-cover-back', isCoverBack);
+      bookChassisEl.classList.toggle('is-open', !isCoverFront && !isCoverBack);
+      bookChassisEl.style.setProperty('--stack-right-w', `${rightW}px`);
+
+      if (stackRightEl) {
+        stackRightEl.style.top = `${by + 5}px`;
+        stackRightEl.style.height = `${Math.max(0, bh - 10)}px`;
+        stackRightEl.style.left = `${(bx + bw).toFixed(1)}px`;
+      }
+
+      if (deskShadowEl) {
+        deskShadowEl.style.left = `${(bx - 3).toFixed(1)}px`;
+        deskShadowEl.style.top = `${(by + 10).toFixed(1)}px`;
+        deskShadowEl.style.width = `${(bw + rightW + 7).toFixed(1)}px`;
+        deskShadowEl.style.height = `${(bh - 4).toFixed(1)}px`;
+      }
+
+      if (silkRibbonEl) {
+        silkRibbonEl.style.left = `${(bx + bw * 0.14).toFixed(1)}px`;
+        silkRibbonEl.style.top = `${(by + bh - 4).toFixed(1)}px`;
+      }
+    };
+
+    window.addEventListener('resize', () => {
+      updateChassisBounds();
+      if (pageFlip) {
+        pageFlip.update();
+        requestAnimationFrame(() => syncPhysicalChassis(pageFlip.getCurrentPageIndex()));
+      }
+    });
 
     const chaptersModal = new ChaptersModal((targetPage) => safeFlipTo(targetPage));
     const prevBtn = document.getElementById('btn-prev-page');
@@ -175,6 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const updateNav = (pageIndex) => {
       const isOpen = pageIndex > 0 && pageIndex < totalPages - 1;
       if (bookStageEl) bookStageEl.classList.toggle('is-open', isOpen);
+      requestAnimationFrame(() => syncPhysicalChassis(pageIndex));
 
       if (pageIndicator) {
         if (pageIndex === 0) pageIndicator.textContent = "Portada";
@@ -187,12 +270,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateNav(0);
 
+    let lastPageIndex = 0;
+
     pageFlip.on('flip', (e) => {
       const pageIndex = e.data;
+      const direction = pageIndex >= lastPageIndex ? 1 : -1;
+      lastPageIndex = pageIndex;
       isFlipping = false;
       flipLockUntil = Date.now() + 150;
       audioController.playFlipSound();
       updateNav(pageIndex);
+
+      if (silkRibbonEl) {
+        silkRibbonEl.classList.remove('is-swaying-next', 'is-swaying-prev');
+        void silkRibbonEl.offsetWidth;
+        silkRibbonEl.classList.add(direction >= 0 ? 'is-swaying-next' : 'is-swaying-prev');
+      }
 
       if (pageIndex === 5) {
         confetti({
