@@ -81,6 +81,28 @@ export class BookRenderer {
     return div;
   }
 
+  getGouacheForPage(data) {
+    switch (data.pageNumber) {
+      case 1:
+        return 'images/aleja_gouache_01.webp';
+      case 2:
+      case 3:
+        return 'images/aleja_gouache_03.webp';
+      case 4:
+      case 7:
+        return 'images/aleja_gouache_02.webp';
+      case 8:
+      case 9:
+      case 10:
+      case 11:
+        return 'images/aleja_gouache_04.webp';
+      case 12:
+        return 'images/aleja_gouache_05.webp';
+      default:
+        return '';
+    }
+  }
+
   createPageElement(data) {
     const page = document.createElement('div');
     page.className = 'page page-parchment aleja-parchment';
@@ -117,7 +139,9 @@ export class BookRenderer {
       page.className = 'page page-parchment page-folio-wrapper';
       page.innerHTML = innerContent;
     } else {
+      const gouacheImg = this.getGouacheForPage(data);
       page.innerHTML = `
+        ${gouacheImg ? `<img src="${asset(gouacheImg)}" alt="" class="aleja-gouache-backdrop" loading="eager" />` : ''}
         <div class="page-parchment-border aleja-border"></div>
         <div class="page-inner-scroll">
           ${innerContent}
