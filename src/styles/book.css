@@ -1373,10 +1373,27 @@ html, body {
 }
 
 /* Ajuste compacto calibrado para Pág. 06 (carta completa de 4 párrafos sin tocar anémonas ni estetoscopio) */
-.prose-editorial-layout.is-compact-prose .aleja-corner-wrap {
+.layout-tl_br .prose-editorial-layout.is-compact-prose .aleja-corner-wrap {
   width: 45%;
   height: 36%;
   shape-outside: polygon(0 0, 100% 0, 90% 34%, 56% 68%, 26% 100%, 0 100%);
+}
+
+/* Ajuste compacto para Pág. 08 (carta de Navidad de 3 párrafos alrededor del muérdago arriba-derecha y farol abajo-izquierda) */
+.page-num-8.layout-tr_bl .prose-editorial-layout.is-compact-prose .aleja-corner-wrap {
+  width: 48%;
+  height: 38%;
+  shape-outside: polygon(4% 0, 100% 0, 100% 100%, 70% 100%, 44% 64%, 10% 22%);
+}
+
+.page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+  font-size: clamp(0.88rem, 0.96vw, 0.94rem);
+  line-height: 1.24;
+  margin-bottom: 6px;
+}
+
+.page-num-8 .prose-footer-vignette.has-painted-scene {
+  min-height: 158px;
 }
 
 .prose-editorial-layout.is-compact-prose .prose-title-group {
@@ -1774,9 +1791,52 @@ html, body {
   }
 
   .toc-kinfolk-layout {
-    padding-top: 38px;
-    padding-bottom: 92px;
-    gap: 4px;
+    padding-top: 22px;
+    padding-bottom: 112px;
+    gap: 2px;
+  }
+
+  .toc-header-block {
+    max-width: 64%;
+    padding-bottom: 3px;
+  }
+
+  .toc-display-title {
+    font-size: 1.06rem;
+    margin-top: 1px;
+  }
+
+  .toc-display-subtitle {
+    font-size: 0.92rem;
+    line-height: 1.15;
+  }
+
+  .toc-items-stack {
+    gap: 1px;
+    margin-top: 2px;
+  }
+
+  .toc-editorial-item {
+    padding: 2px 4px;
+    gap: 7px;
+  }
+
+  .toc-editorial-item:nth-child(-n+2) {
+    padding-right: 100px;
+  }
+
+  .toc-editorial-item:nth-child(3) {
+    padding-right: 48px;
+  }
+
+  .toc-ch-name {
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+
+  .toc-ch-sub {
+    font-size: 0.56rem;
+    line-height: 1.12;
   }
 
   .layout-tl_br .plate-stage {
@@ -1798,15 +1858,48 @@ html, body {
     margin-bottom: 8px;
   }
 
-  .prose-editorial-layout.is-compact-prose .prose-paragraph {
+  .layout-tl_br .prose-editorial-layout.is-compact-prose .aleja-corner-wrap {
+    width: 42%;
+    height: 29%;
+  }
+
+  .page-num-8.layout-tr_bl .prose-editorial-layout.is-compact-prose .aleja-corner-wrap {
+    width: 46%;
+    height: 34%;
+  }
+
+  .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
     font-size: 0.78rem;
-    line-height: 1.18;
-    margin-bottom: 4px;
+    line-height: 1.16;
+    margin-bottom: 4.5px;
+  }
+
+  .page-num-8 .prose-footer-vignette.has-painted-scene {
+    min-height: 142px;
+  }
+
+  .prose-editorial-layout.is-compact-prose .prose-title-group {
+    margin-bottom: 2px;
+  }
+
+  .prose-editorial-layout.is-compact-prose .prose-chapter-heading {
+    font-size: 0.9rem;
+  }
+
+  .prose-editorial-layout.is-compact-prose .prose-chapter-song-sub {
+    font-size: 0.92rem;
+    margin-top: 2px;
+  }
+
+  .prose-editorial-layout.is-compact-prose .prose-paragraph {
+    font-size: 0.74rem;
+    line-height: 1.14;
+    margin-bottom: 3.5px;
   }
 
   .layout-tl_br .prose-footer-vignette.has-painted-scene,
   .prose-editorial-layout.is-compact-prose .prose-footer-vignette.has-painted-scene {
-    min-height: 138px;
+    min-height: 148px;
   }
 }
 
