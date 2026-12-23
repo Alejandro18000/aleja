@@ -2993,3 +2993,238 @@ html, body {
   }
 }
 
+
+
+/* ============================================================
+   ESTÁNDAR RESPONSIVE MULTIDISPOSITIVO (ALEJA)
+   Móvil compacto (375×667), móvil estándar (390×844),
+   tablet (768×1024) y portátil compacto (1280×700).
+   ============================================================ */
+
+@media (max-width: 860px) {
+  .page-verso .editorial-sheet,
+  .page-recto .editorial-sheet {
+    padding: 14px 16px 10px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .sheet-folio-bar {
+    flex-shrink: 0;
+    margin-top: 4px;
+    padding-top: 3px;
+  }
+
+  /* Acuarelas de fondo como marca de agua suave en páginas de texto e índice */
+  .page-recto .aleja-painted-scene {
+    opacity: 0.2 !important;
+  }
+
+  /* Índice (Pág. 02): los 8 capítulos + folio 02 siempre visibles sin recorte */
+  .toc-kinfolk-layout {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    gap: 2px;
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+
+  .toc-header-block {
+    max-width: 100%;
+    padding-bottom: 4px;
+    margin-bottom: 2px;
+  }
+
+  .toc-display-title {
+    font-size: 1.02rem;
+    line-height: 1.12;
+  }
+
+  .toc-display-subtitle {
+    font-size: 0.84rem;
+    line-height: 1.1;
+  }
+
+  .toc-items-stack {
+    gap: 1px;
+    margin-top: 2px;
+  }
+
+  .toc-editorial-item,
+  .toc-editorial-item:nth-child(n) {
+    padding: 2px 4px !important;
+    gap: 6px;
+  }
+
+  .toc-ch-roman {
+    font-size: 0.78rem;
+    min-width: 20px;
+  }
+
+  .toc-ch-name {
+    font-size: 0.89rem;
+    line-height: 1.08;
+  }
+
+  .toc-ch-sub {
+    font-size: 0.51rem;
+    line-height: 1.08;
+    margin-top: 0;
+  }
+
+  .toc-ch-folio {
+    font-size: 0.58rem;
+  }
+
+  /* Dípticos polaroid (Págs. 03, 05, 13): ambas fotos y captions caben completos */
+  .diptych-polaroid-stage {
+    gap: 4px;
+    padding: 2px 0 4px;
+    justify-content: center;
+  }
+
+  .instant-polaroid {
+    width: min(64%, 205px);
+    padding: 5px 5px 7px;
+  }
+
+  .polaroid-window .archival-img {
+    aspect-ratio: 4 / 3.2;
+    max-height: clamp(104px, 18vh, 142px);
+  }
+
+  .page-num-3 .polaroid-window .archival-img {
+    aspect-ratio: 4 / 3.4;
+    max-height: clamp(108px, 19vh, 146px);
+  }
+
+  .page-num-3 .instant-polaroid.pol-b,
+  .page-num-5 .instant-polaroid.pol-b,
+  .page-num-13 .instant-polaroid.pol-b {
+    margin-top: -6px;
+  }
+
+  .polaroid-hand-caption {
+    font-size: 0.86rem;
+    margin-top: 3px;
+  }
+
+  /* Cartas ilustradas verso (Págs. 07, 09, 11): sin desborde de padding */
+  .aleja-letter-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 10px 0 6px;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .codex-parchment-mount.is-tall-portrait {
+    width: min(56%, 172px);
+  }
+
+  .codex-parchment-mount.is-portrait-letter .codex-miniature-viewport {
+    max-height: clamp(235px, 44vh, 330px);
+  }
+
+  /* Páginas de prosa: flex con pie de página siempre dentro de la hoja */
+  .prose-editorial-layout {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .prose-flow-wrap {
+    position: relative !important;
+    inset: auto !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 2px 2px 4px !important;
+  }
+
+  .art-wrap-left,
+  .art-wrap-right {
+    display: none !important;
+  }
+
+  .prose-title-group {
+    margin-top: 0;
+    margin-bottom: 6px;
+  }
+
+  .prose-chapter-heading,
+  .page-num-18 .prose-chapter-heading {
+    max-width: 100%;
+    font-size: 1rem;
+    line-height: 1.18;
+  }
+
+  .prose-paragraph {
+    font-size: 0.88rem;
+    line-height: 1.3;
+    margin-bottom: 7px;
+  }
+
+  .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+    font-size: 0.76rem;
+    line-height: 1.2;
+    margin-bottom: 4.5px;
+  }
+
+  .page-num-10 .prose-editorial-layout.is-dense-letter .prose-paragraph {
+    font-size: 0.7rem;
+    line-height: 1.15;
+    margin-bottom: 3.5px;
+  }
+
+  .page-num-12 .prose-editorial-layout.is-compact-prose .prose-paragraph,
+  .page-num-16 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+    font-size: 0.8rem;
+    line-height: 1.23;
+    margin-bottom: 5px;
+  }
+}
+
+/* Móvil compacto (375×667) */
+@media (max-width: 860px) and (max-height: 700px) {
+  .toc-header-block {
+    padding-bottom: 2px;
+  }
+
+  .toc-display-title {
+    font-size: 0.94rem;
+  }
+
+  .toc-editorial-item,
+  .toc-editorial-item:nth-child(n) {
+    padding: 1px 3px !important;
+  }
+
+  .toc-ch-name {
+    font-size: 0.84rem;
+    line-height: 1.05;
+  }
+
+  .toc-ch-sub {
+    font-size: 0.48rem;
+    line-height: 1.05;
+  }
+
+  .page-num-10 .prose-editorial-layout.is-dense-letter .prose-paragraph {
+    font-size: 0.66rem;
+    line-height: 1.12;
+    margin-bottom: 3px;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-btn-text {
+    display: none !important;
+  }
+}
