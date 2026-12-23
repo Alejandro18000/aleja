@@ -2000,6 +2000,506 @@ html, body {
   }
 }
 
+/* ============================================================
+   OVERRIDES EDITORIALES: CERO SCROLL, SHAPE-OUTSIDE DUAL Y
+   NUEVO VISOR «FOLIO SOBRE EL ESCRITORIO» (ALEJA)
+   ============================================================ */
+
+/* 1. Páginas de prosa: sin running-head, sin scroll interno y altura determinista */
+.prose-editorial-layout {
+  position: relative;
+  flex: 1 1 auto;
+  display: block;
+  min-height: 0;
+  height: 100%;
+}
+
+.prose-flow-wrap {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+  padding: 2px 2px 0;
+  scrollbar-width: none;
+}
+
+.prose-flow-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.art-wrap-left {
+  float: left;
+  width: 0;
+  height: 100%;
+  pointer-events: none;
+  shape-margin: 10px;
+}
+
+.art-wrap-right {
+  float: right;
+  width: 0;
+  height: 100%;
+  pointer-events: none;
+  shape-margin: 10px;
+}
+
+/* Capitular inline: jamás colisiona con floats de exclusión lateral */
+.prose-paragraph.has-dropcap::first-letter {
+  float: none;
+  font-family: var(--font-hand-title);
+  font-weight: 400;
+  font-size: 1.52em;
+  line-height: 1;
+  padding: 0 2px 0 0;
+  color: var(--ink-carmine);
+}
+
+.prose-editorial-layout.is-compact-prose .prose-paragraph.has-dropcap::first-letter {
+  font-size: 1.44em;
+  padding: 0 2px 0 0;
+}
+
+/* Pág. 07 Navidad: centrar folio 07 entre los dos ramos inferiores */
+.page-num-7 .sheet-folio-bar {
+  justify-content: center;
+}
+
+/* Siluetas calibradas al canal alfa real (10 bandas RGBA) de aleja_gouache / aleja_page */
+/* Pág. 04 (aleja_gouache_03, TL+BR — BL 100% libre) */
+.page-num-4 .art-wrap-left {
+  width: 46%;
+  shape-outside: polygon(0 0, 100% 0, 86% 24%, 54% 36%, 32% 52%, 0 56%);
+}
+.page-num-4 .art-wrap-right {
+  width: 48%;
+  shape-outside: polygon(100% 50%, 66% 56%, 28% 70%, 0 82%, 0 100%, 100% 100%);
+}
+
+/* Pág. 06 Incondicional (aleja_gouache_02, TL+BR — BL 100% libre para el 4to párrafo) */
+.page-num-6 .art-wrap-left {
+  width: 44%;
+  shape-outside: polygon(0 0, 100% 0, 82% 18%, 62% 34%, 38% 46%, 0 50%);
+}
+.page-num-6 .art-wrap-right {
+  width: 46%;
+  shape-outside: polygon(100% 50%, 54% 56%, 38% 68%, 14% 80%, 0 90%, 0 100%, 100% 100%);
+}
+
+/* Pág. 08 Navidad (aleja_page_08, TR+BL — BR 100% libre para el 3er párrafo) */
+.page-num-8 .art-wrap-right {
+  width: 46%;
+  shape-outside: polygon(6% 0, 100% 0, 100% 42%, 66% 36%, 52% 24%, 14% 14%);
+}
+.page-num-8 .art-wrap-left {
+  width: 46%;
+  shape-outside: polygon(0 58%, 42% 64%, 64% 74%, 100% 84%, 100% 100%, 0 100%);
+}
+
+/* Pág. 10 Fin de Año (aleja_page_10, TR+BL — BR 100% libre) */
+.page-num-10 .art-wrap-right {
+  width: 46%;
+  shape-outside: polygon(8% 0, 100% 0, 100% 42%, 64% 36%, 50% 24%, 18% 12%);
+}
+.page-num-10 .art-wrap-left {
+  width: 46%;
+  shape-outside: polygon(0 60%, 50% 66%, 60% 76%, 100% 86%, 100% 100%, 0 100%);
+}
+
+/* Pág. 12 Para Toda la Vida (aleja_gouache_05, TR+BL — BR 100% libre) */
+.page-num-12 .art-wrap-right {
+  width: 48%;
+  shape-outside: polygon(6% 0, 100% 0, 100% 46%, 58% 40%, 40% 26%, 12% 14%);
+}
+.page-num-12 .art-wrap-left {
+  width: 48%;
+  shape-outside: polygon(0 54%, 38% 60%, 62% 72%, 96% 84%, 100% 100%, 0 100%);
+}
+
+/* Encabezado único y limpio */
+.prose-title-group {
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+
+.prose-roman-inline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink-carmine);
+  margin-right: 4px;
+}
+
+.prose-chapter-heading {
+  font-family: var(--font-hand-title);
+  font-weight: 400;
+  font-size: clamp(1.06rem, 1.36vw, 1.26rem);
+  line-height: 1.28;
+  color: var(--ink-gall-dark);
+}
+
+.prose-paragraph {
+  font-size: clamp(1.02rem, 1.18vw, 1.14rem);
+  line-height: 1.36;
+  margin-bottom: 10px;
+}
+
+/* Pág. 06 Incondicional (4 párrafos) y Pág. 08 Navidad (3 párrafos): cómodos y sin scroll */
+.page-num-6 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+  font-size: clamp(0.9rem, 1vw, 0.98rem);
+  line-height: 1.26;
+  margin-bottom: 6.5px;
+}
+
+.page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+  font-size: clamp(0.96rem, 1.08vw, 1.06rem);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.prose-closing-signature {
+  margin-top: 8px;
+  font-family: var(--font-hand-body);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ink-carmine);
+  text-align: left;
+}
+
+.page-num-8 .prose-closing-signature,
+.page-num-12 .prose-closing-signature {
+  text-align: right;
+  padding-right: 10px;
+}
+
+/* Láminas izquierda: rótulo único y carta más grande */
+.plate-top-meta {
+  justify-content: flex-start;
+}
+
+.plate-ch-tag {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.aleja-letter-stage {
+  justify-content: center;
+  padding: 58px 0 88px;
+  gap: 14px;
+}
+
+.aleja-letter-stage .codex-parchment-mount {
+  padding: 10px 10px 8px;
+}
+
+.aleja-letter-stage .codex-mount-caption-bar {
+  justify-content: center;
+}
+
+.codex-ink-actions.aleja-ink-actions {
+  justify-content: center;
+  padding-right: 0;
+}
+
+.codex-ink-actions.aleja-ink-actions .ink-action-link {
+  font-size: 1.08rem;
+  padding: 3px 6px;
+}
+
+.poetic-verso-center {
+  padding: 56px 22px 128px;
+  gap: 8px;
+}
+
+/* Altura compacta (1280×700): cero scroll y margen cómodo sobre flores */
+@media (max-height: 790px) and (min-width: 861px) {
+  .prose-paragraph {
+    font-size: 0.94rem;
+    line-height: 1.29;
+    margin-bottom: 7px;
+  }
+
+  .page-num-6 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+    font-size: 0.81rem;
+    line-height: 1.2;
+    margin-bottom: 4.5px;
+  }
+
+  .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+    font-size: 0.88rem;
+    line-height: 1.24;
+    margin-bottom: 6px;
+  }
+
+  .prose-closing-signature {
+    font-size: 0.94rem;
+    margin-top: 5px;
+  }
+
+  .aleja-letter-stage {
+    padding: 46px 0 74px;
+    gap: 10px;
+  }
+}
+
+/* Móvil: flujo vertical natural sin cajas con scroll atrapado */
+@media (max-width: 860px) {
+  .prose-editorial-layout {
+    height: auto;
+    min-height: 100%;
+  }
+
+  .prose-flow-wrap {
+    position: relative;
+    overflow: visible;
+    padding: 4px 2px 12px;
+  }
+
+  .art-wrap-left,
+  .art-wrap-right {
+    display: none;
+  }
+
+  .prose-paragraph {
+    font-size: 0.95rem;
+    line-height: 1.34;
+  }
+
+  .page-num-6 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+    font-size: 0.78rem;
+    line-height: 1.2;
+    margin-bottom: 5px;
+  }
+
+  .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+    font-size: 0.84rem;
+    line-height: 1.24;
+    margin-bottom: 6px;
+  }
+}
+
+.folio-optical-loupe[hidden] {
+  display: none !important;
+}
+
+/* ============================================================
+   NUEVO VISOR: «FOLIO SOBRE EL ESCRITORIO» (ALEJA)
+   ============================================================ */
+.folio-desk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, rgba(68, 34, 44, 0.7) 0%, rgba(28, 12, 18, 0.84) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  touch-action: none;
+  user-select: none;
+}
+
+.folio-desk-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.folio-close-orb {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 175;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 200, 182, 0.55);
+  background: rgba(255, 248, 244, 0.94);
+  color: #4f1d2a;
+  font-size: 1.45rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.folio-close-orb:hover {
+  transform: scale(1.06);
+  background: #fffdfb;
+}
+
+.folio-stage-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 28px 92px;
+  overflow: hidden;
+  cursor: default;
+}
+
+.folio-stage-viewport.is-pannable {
+  cursor: grab;
+}
+
+.folio-stage-viewport.is-pannable:active {
+  cursor: grabbing;
+}
+
+.folio-desk-overlay.is-loupe-mode .folio-stage-viewport {
+  cursor: crosshair;
+}
+
+.folio-canvas-wrap {
+  position: relative;
+  max-width: min(92vw, 1280px);
+  max-height: calc(100vh - 128px);
+  aspect-ratio: 2814 / 1536;
+  border-radius: 5px;
+  box-shadow:
+    0 28px 75px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(245, 210, 196, 0.28);
+  transform-origin: 50% 50%;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.folio-canvas-wrap.is-dragging {
+  transition: none;
+}
+
+.folio-manuscript-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 5px;
+}
+
+.folio-optical-loupe {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid #f0c2ae;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.62),
+    inset 0 0 18px rgba(255, 240, 232, 0.3);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.folio-whisper-hint {
+  position: fixed;
+  bottom: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 170;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: rgba(255, 238, 232, 0.92);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.folio-whisper-hint.is-hidden {
+  opacity: 0;
+}
+
+.folio-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 174;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(52, 20, 29, 0.9) 0%, rgba(30, 11, 17, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 200, 182, 0.36);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+}
+
+.folio-dock-btn,
+.folio-dock-zoom-readout {
+  background: transparent;
+  border: none;
+  color: #f8e8e2;
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.folio-dock-btn.is-icon {
+  padding: 5px 10px;
+  font-size: 0.96rem;
+}
+
+.folio-dock-zoom-readout {
+  min-width: 50px;
+  justify-content: center;
+  color: var(--foil-gold);
+  padding: 5px 6px;
+}
+
+.folio-dock-btn:hover,
+.folio-dock-zoom-readout:hover {
+  background: rgba(242, 200, 182, 0.16);
+  color: #fff6f2;
+}
+
+.folio-dock-btn.is-active {
+  background: rgba(214, 125, 141, 0.32);
+  color: #ffe9df;
+}
+
+.folio-dock-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(242, 200, 182, 0.24);
+  margin: 0 3px;
+}
+
+@media (max-width: 680px) {
+  .folio-stage-viewport {
+    padding: 18px 10px 88px;
+  }
+
+  .folio-whisper-hint {
+    font-size: 0.78rem;
+    max-width: 92vw;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .folio-dock-btn {
+    padding: 6px 9px;
+    font-size: 0.62rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .book-silk-ribbon,
   #flipbook.is-spread-revealing .aleja-painted-scene,
@@ -2010,3 +2510,4 @@ html, body {
     transition: none !important;
   }
 }
+

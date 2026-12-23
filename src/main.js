@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (pageIndicator) pageIndicator.addEventListener('click', () => safeFlipTo(1));
 
   document.addEventListener('keydown', (e) => {
-    if (document.querySelector('.lightbox-overlay.active, .codex-explorer-overlay.active')) return;
+    if (document.querySelector('.lightbox-overlay.active, .folio-desk-overlay.active')) return;
     if (e.key === 'ArrowRight') safeFlipNext();
     if (e.key === 'ArrowLeft') safeFlipPrev();
   });

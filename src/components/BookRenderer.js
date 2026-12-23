@@ -208,8 +208,7 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-reserved">
         <header class="plate-top-meta">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="plate-stage">
@@ -252,8 +251,7 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-manuscript-aleja">
         <header class="plate-top-meta is-right-biased">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="codex-miniature-stage aleja-letter-stage">
@@ -272,10 +270,6 @@ export class BookRenderer {
             <button type="button" class="ink-action-link is-primary" data-open-manuscript="clean">
               <span>✦ ${data.ctaPrimary}</span>
             </button>
-            <span class="ink-action-sep" aria-hidden="true">·</span>
-            <button type="button" class="ink-action-link" data-open-manuscript="loupe">
-              <span>${data.ctaLoupe}</span>
-            </button>
           </div>
         </div>
       </div>
@@ -286,21 +280,18 @@ export class BookRenderer {
     return `
       <div class="plate-layout plate-poetic-verso">
         <header class="plate-top-meta">
-          <span class="plate-ch-tag">${data.chapterRoman}</span>
-          <span class="plate-archive-id">${data.archiveCode}</span>
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="poetic-verso-center">
           <div class="poetic-emblem-rule" aria-hidden="true">✦</div>
           <h2 class="poetic-verso-title">${data.plateTitle}</h2>
-          <p class="poetic-verso-subtitle">${data.plateSubtitle}</p>
           <div class="aleja-ink-divider" aria-hidden="true">
             <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
               <path d="M2 7.5 Q24 3.8, 48 6.4 T94 5.2 Q103 4.8, 108 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity="0.65"/>
             </svg>
           </div>
           <blockquote class="poetic-verso-quote">${data.plateQuote}</blockquote>
-          <span class="poetic-verso-stamp">${data.plateStamp}</span>
         </div>
       </div>
     `;
@@ -318,17 +309,12 @@ export class BookRenderer {
 
     return `
       <article class="prose-editorial-layout ${compactClass}">
-        <header class="prose-running-head">
-          <span>${data.runningHead}</span>
-        </header>
-
         <div class="prose-flow-wrap">
-          <div class="aleja-corner-wrap" aria-hidden="true"></div>
+          <div class="art-wrap-left" aria-hidden="true"></div>
+          <div class="art-wrap-right" aria-hidden="true"></div>
 
           <div class="prose-title-group">
-            <span class="prose-chapter-label">${data.roman}</span>
-            <h2 class="prose-chapter-heading">${data.title}</h2>
-            ${data.subtitle ? `<p class="prose-chapter-song-sub">${data.subtitle}</p>` : ''}
+            <h2 class="prose-chapter-heading"><span class="prose-roman-inline">${data.roman} ·</span> ${data.title}</h2>
             <div class="aleja-ink-divider" aria-hidden="true">
               <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
                 <path d="M2 7.5 Q24 3.8, 48 6.4 T94 5.2 Q103 4.8, 108 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity="0.65"/>
@@ -338,9 +324,6 @@ export class BookRenderer {
           </div>
 
           ${paragraphsHtml}
-        </div>
-
-        <div class="prose-footer-vignette has-painted-scene">
           ${data.closingSign ? `<p class="prose-closing-signature">${data.closingSign}</p>` : ''}
         </div>
       </article>

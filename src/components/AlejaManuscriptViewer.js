@@ -1,15 +1,30 @@
 /**
  * AlejaManuscriptViewer.js
- * Mesa de luz museográfica limpia para examinar la cartica original ilustrada:
- * - Dos modos claros: "Vista Completa" y "Lupa Óptica 2.6×" (sin pistas ni marcadores).
- * - Lupa óptica circular en oro rosa que sigue suavemente el cursor o el tacto.
- * - Cierre por botón, clic fuera o tecla Escape.
+ * Visor minimalista "Folio sobre el Escritorio":
+ * - La carta flota limpia sobre un velo cálido difuminado ocupando hasta ~90% de la pantalla.
+ * - Zoom y desplazamiento (pan) naturales: rueda hacia el cursor, doble clic/tap,
+ *   pellizco táctil (pinch) y arrastre directo con límites suaves.
+ * - Lupa óptica 2.6× opcional desde la cápsula flotante inferior.
+ * - Cierre con botón circular ✕, clic en el fondo o tecla Escape.
  */
 
 export class AlejaManuscriptViewer {
   constructor(letterConfig = null) {
     this.letter = letterConfig;
-    this.mode = 'clean'; // 'clean' | 'loupe'
+    this.scale = 1;
+    this.tx = 0;
+    this.ty = 0;
+    this.minScale = 1;
+    this.maxScale = 3.2;
+    this.loupeActive = false;
+    this.dragging = false;
+    this.dragMoved = false;
+    this.dragStart = { x: 0, y: 0, tx: 0, ty: 0 };
+    this.pointers = new Map();
+    this.pinchStartDist = 0;
+    this.pinchStartScale = 1;
+    this.lastTapTime = 0;
+
     if (this.letter) {
       this.createDom();
     }
@@ -17,152 +32,307 @@ export class AlejaManuscriptViewer {
 
   createDom() {
     this.overlay = document.createElement('div');
-    this.overlay.className = 'codex-explorer-overlay';
+    this.overlay.className = 'folio-desk-overlay is-aleja-theme';
+    this.overlay.setAttribute('role', 'dialog');
+    this.overlay.setAttribute('aria-modal', 'true');
+    this.overlay.setAttribute('aria-label', 'Visor de carta ilustrada');
     this.overlay.innerHTML = `
-      <div class="codex-explorer-shell" role="dialog" aria-modal="true" aria-label="Mesa de luz de carta ilustrada">
-        <header class="codex-topbar">
-          <div class="codex-topbar-title">
-            <span class="codex-kicker" id="aleja-codex-kicker"></span>
-            <h3 id="aleja-codex-title"></h3>
-          </div>
+      <button type="button" class="folio-close-orb" id="aleja-folio-close" aria-label="Cerrar carta" title="Cerrar (Esc)">×</button>
 
-          <div class="codex-mode-tabs" role="tablist">
-            <button type="button" class="codex-mode-btn is-active" data-mode="clean">
-              <span id="aleja-tab-clean">Vista Completa</span>
-            </button>
-            <button type="button" class="codex-mode-btn" data-mode="loupe">
-              <span id="aleja-tab-loupe">Lupa Óptica 2.6×</span>
-            </button>
-          </div>
-
-          <div class="codex-topbar-actions">
-            <button type="button" class="codex-close-btn" id="aleja-codex-close" title="Cerrar mesa de luz">&times;</button>
-          </div>
-        </header>
-
-        <div class="codex-workspace is-basic-aleja">
-          <div class="codex-stage-viewport" id="aleja-codex-viewport">
-            <div class="codex-canvas-wrap" id="aleja-codex-canvas-wrap">
-              <img class="codex-manuscript-img" id="aleja-codex-img" src="" alt="Carta ilustrada" draggable="false" />
-            </div>
-
-            <div class="codex-optical-loupe aleja-loupe" id="aleja-codex-loupe" hidden></div>
-          </div>
-
-          <footer class="aleja-codex-caption-bar" id="aleja-codex-caption"></footer>
+      <div class="folio-stage-viewport" id="aleja-folio-viewport">
+        <div class="folio-canvas-wrap" id="aleja-folio-canvas">
+          <img class="folio-manuscript-img" id="aleja-folio-img" src="" alt="Carta ilustrada" draggable="false" />
         </div>
+        <div class="folio-optical-loupe" id="aleja-folio-loupe" hidden></div>
+      </div>
+
+      <p class="folio-whisper-hint" id="aleja-folio-hint">Doble clic o rueda para acercar · Arrastra para recorrer</p>
+
+      <div class="folio-dock" role="toolbar" aria-label="Controles de lectura">
+        <button type="button" class="folio-dock-btn is-icon" id="aleja-zoom-out" aria-label="Alejar" title="Alejar">−</button>
+        <button type="button" class="folio-dock-zoom-readout" id="aleja-zoom-reset" title="Restablecer vista completa">100%</button>
+        <button type="button" class="folio-dock-btn is-icon" id="aleja-zoom-in" aria-label="Acercar" title="Acercar">+</button>
+        <span class="folio-dock-sep" aria-hidden="true"></span>
+        <button type="button" class="folio-dock-btn" id="aleja-toggle-loupe" aria-pressed="false">
+          <span class="folio-btn-glyph" aria-hidden="true">◎</span>
+          <span>Lupa</span>
+        </button>
+        <span class="folio-dock-sep" aria-hidden="true"></span>
+        <button type="button" class="folio-dock-btn is-close-pill" id="aleja-dock-close">Cerrar</button>
       </div>
     `;
 
     document.body.appendChild(this.overlay);
 
-    this.kickerEl = this.overlay.querySelector('#aleja-codex-kicker');
-    this.titleEl = this.overlay.querySelector('#aleja-codex-title');
-    this.tabCleanEl = this.overlay.querySelector('#aleja-tab-clean');
-    this.tabLoupeEl = this.overlay.querySelector('#aleja-tab-loupe');
-    this.viewportEl = this.overlay.querySelector('#aleja-codex-viewport');
-    this.imgEl = this.overlay.querySelector('#aleja-codex-img');
-    this.loupeEl = this.overlay.querySelector('#aleja-codex-loupe');
-    this.captionEl = this.overlay.querySelector('#aleja-codex-caption');
+    this.viewportEl = this.overlay.querySelector('#aleja-folio-viewport');
+    this.canvasEl = this.overlay.querySelector('#aleja-folio-canvas');
+    this.imgEl = this.overlay.querySelector('#aleja-folio-img');
+    this.loupeEl = this.overlay.querySelector('#aleja-folio-loupe');
+    this.hintEl = this.overlay.querySelector('#aleja-folio-hint');
+    this.zoomReadoutEl = this.overlay.querySelector('#aleja-zoom-reset');
+    this.loupeBtn = this.overlay.querySelector('#aleja-toggle-loupe');
 
     this.bindEvents();
   }
 
+  clampPan() {
+    if (this.scale <= 1.01) {
+      this.tx = 0;
+      this.ty = 0;
+      return;
+    }
+    const baseW = this.canvasEl.offsetWidth || 1;
+    const baseH = this.canvasEl.offsetHeight || 1;
+    const vpW = this.viewportEl.clientWidth || baseW;
+    const vpH = this.viewportEl.clientHeight || baseH;
+    const maxX = Math.max(0, (baseW * this.scale - vpW * 0.72) / 2);
+    const maxY = Math.max(0, (baseH * this.scale - vpH * 0.72) / 2);
+    this.tx = Math.max(-maxX, Math.min(maxX, this.tx));
+    this.ty = Math.max(-maxY, Math.min(maxY, this.ty));
+  }
+
+  applyTransform(animate = true) {
+    this.clampPan();
+    this.canvasEl.classList.toggle('is-dragging', !animate);
+    this.canvasEl.style.transform = `translate3d(${this.tx.toFixed(1)}px, ${this.ty.toFixed(1)}px, 0) scale(${this.scale.toFixed(3)})`;
+    this.zoomReadoutEl.textContent = `${Math.round(this.scale * 100)}%`;
+    this.overlay.classList.toggle('is-zoomed', this.scale > 1.03);
+    this.viewportEl.classList.toggle('is-pannable', this.scale > 1.03 && !this.loupeActive);
+    this.updateHint();
+  }
+
+  updateHint() {
+    if (!this.hintEl) return;
+    if (this.loupeActive) {
+      this.hintEl.textContent = 'Desliza sobre la carta para examinar cada detalle';
+      this.hintEl.classList.remove('is-hidden');
+    } else if (this.scale > 1.05) {
+      this.hintEl.classList.add('is-hidden');
+    } else {
+      this.hintEl.textContent = 'Doble clic o rueda para acercar · Arrastra para recorrer';
+      this.hintEl.classList.remove('is-hidden');
+    }
+  }
+
+  zoomAt(targetScale, clientX = null, clientY = null, animate = true) {
+    const prevScale = this.scale;
+    const nextScale = Math.max(this.minScale, Math.min(this.maxScale, targetScale));
+    if (Math.abs(nextScale - prevScale) < 0.001) return;
+
+    if (clientX !== null && clientY !== null && nextScale > 1.01) {
+      const vpRect = this.viewportEl.getBoundingClientRect();
+      const cx = clientX - (vpRect.left + vpRect.width / 2);
+      const cy = clientY - (vpRect.top + vpRect.height / 2);
+      const ratio = nextScale / prevScale;
+      this.tx = cx - (cx - this.tx) * ratio;
+      this.ty = cy - (cy - this.ty) * ratio;
+    }
+
+    this.scale = nextScale;
+    if (this.scale <= 1.01) {
+      this.scale = 1;
+      this.tx = 0;
+      this.ty = 0;
+    }
+    this.applyTransform(animate);
+  }
+
+  resetZoom() {
+    this.scale = 1;
+    this.tx = 0;
+    this.ty = 0;
+    this.applyTransform(true);
+  }
+
+  setLoupe(active) {
+    this.loupeActive = Boolean(active);
+    this.loupeBtn.classList.toggle('is-active', this.loupeActive);
+    this.loupeBtn.setAttribute('aria-pressed', String(this.loupeActive));
+    this.overlay.classList.toggle('is-loupe-mode', this.loupeActive);
+    if (this.loupeActive) {
+      this.resetZoom();
+    } else {
+      this.loupeEl.hidden = true;
+    }
+    this.updateHint();
+  }
+
+  moveLoupe(clientX, clientY) {
+    if (!this.loupeActive || !this.letter) return;
+    const rect = this.imgEl.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const relX = clientX - rect.left;
+    const relY = clientY - rect.top;
+    if (relX < 0 || relY < 0 || relX > rect.width || relY > rect.height) {
+      this.loupeEl.hidden = true;
+      return;
+    }
+    this.loupeEl.hidden = false;
+    const vpRect = this.viewportEl.getBoundingClientRect();
+    const loupeSize = Math.min(220, Math.max(150, window.innerWidth * 0.18));
+    const zoom = 2.6;
+    this.loupeEl.style.width = `${loupeSize}px`;
+    this.loupeEl.style.height = `${loupeSize}px`;
+    this.loupeEl.style.left = `${clientX - vpRect.left - loupeSize / 2}px`;
+    this.loupeEl.style.top = `${clientY - vpRect.top - loupeSize / 2}px`;
+    this.loupeEl.style.backgroundImage = `url("${this.letter.image}")`;
+    this.loupeEl.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+    this.loupeEl.style.backgroundPosition = `${-(relX * zoom - loupeSize / 2)}px ${-(relY * zoom - loupeSize / 2)}px`;
+  }
+
   bindEvents() {
-    this.overlay.querySelector('#aleja-codex-close').addEventListener('click', () => this.close());
-    this.overlay.addEventListener('click', (e) => {
-      if (e.target === this.overlay) this.close();
+    this.overlay.querySelector('#aleja-folio-close').addEventListener('click', () => this.close());
+    this.overlay.querySelector('#aleja-dock-close').addEventListener('click', () => this.close());
+    this.overlay.querySelector('#aleja-zoom-in').addEventListener('click', () => {
+      if (this.loupeActive) this.setLoupe(false);
+      this.zoomAt(this.scale * 1.45);
+    });
+    this.overlay.querySelector('#aleja-zoom-out').addEventListener('click', () => {
+      this.zoomAt(this.scale / 1.45);
+    });
+    this.zoomReadoutEl.addEventListener('click', () => this.resetZoom());
+    this.loupeBtn.addEventListener('click', () => this.setLoupe(!this.loupeActive));
+
+    // Clic fuera de la carta cierra suavemente si no hubo arrastre
+    this.viewportEl.addEventListener('click', (e) => {
+      if (this.dragMoved) {
+        this.dragMoved = false;
+        return;
+      }
+      if (e.target === this.viewportEl) {
+        this.close();
+      }
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (!this.overlay.classList.contains('active')) return;
-      if (e.key === 'Escape') this.close();
+    // Doble clic en la carta alterna 1x <-> 2.2x
+    this.canvasEl.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (this.loupeActive) this.setLoupe(false);
+      if (this.scale > 1.2) this.resetZoom();
+      else this.zoomAt(2.2, e.clientX, e.clientY, true);
     });
 
-    this.overlay.querySelectorAll('.codex-mode-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        this.setMode(btn.getAttribute('data-mode'));
-      });
-    });
+    // Rueda del ratón / trackpad
+    this.viewportEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (this.loupeActive) this.setLoupe(false);
+      const factor = e.deltaY < 0 ? 1.14 : 0.88;
+      this.zoomAt(this.scale * factor, e.clientX, e.clientY, false);
+    }, { passive: false });
 
-    const moveLoupe = (clientX, clientY) => {
-      if (this.mode !== 'loupe' || !this.letter) return;
-      const rect = this.imgEl.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+    // Arrastrar (pan) + pellizco táctil (pinch-to-zoom)
+    this.viewportEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-      const relX = clientX - rect.left;
-      const relY = clientY - rect.top;
-
-      if (relX < 0 || relY < 0 || relX > rect.width || relY > rect.height) {
-        this.loupeEl.hidden = true;
+      if (this.pointers.size === 2) {
+        const pts = [...this.pointers.values()];
+        this.pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        this.pinchStartScale = this.scale;
+        this.dragging = false;
+        if (this.loupeActive) this.setLoupe(false);
         return;
       }
 
-      this.loupeEl.hidden = false;
-      const vpRect = this.viewportEl.getBoundingClientRect();
-      const loupeSize = 216;
-      const zoom = 2.6;
+      if (this.loupeActive) {
+        this.moveLoupe(e.clientX, e.clientY);
+        return;
+      }
 
-      this.loupeEl.style.left = `${clientX - vpRect.left - loupeSize / 2}px`;
-      this.loupeEl.style.top = `${clientY - vpRect.top - loupeSize / 2}px`;
-      this.loupeEl.style.backgroundImage = `url("${this.letter.image}")`;
-      this.loupeEl.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+      // Doble tap táctil
+      if (e.pointerType === 'touch') {
+        const now = Date.now();
+        if (now - this.lastTapTime < 280) {
+          this.lastTapTime = 0;
+          if (this.scale > 1.2) this.resetZoom();
+          else this.zoomAt(2.2, e.clientX, e.clientY, true);
+          return;
+        }
+        this.lastTapTime = now;
+      }
 
-      const bgX = -(relX * zoom - loupeSize / 2);
-      const bgY = -(relY * zoom - loupeSize / 2);
-      this.loupeEl.style.backgroundPosition = `${bgX}px ${bgY}px`;
-    };
+      if (this.scale > 1.02) {
+        this.dragging = true;
+        this.dragMoved = false;
+        this.dragStart = { x: e.clientX, y: e.clientY, tx: this.tx, ty: this.ty };
+        this.viewportEl.setPointerCapture?.(e.pointerId);
+      }
+    });
 
     this.viewportEl.addEventListener('pointermove', (e) => {
-      if (this.mode === 'loupe') moveLoupe(e.clientX, e.clientY);
-    });
-    this.viewportEl.addEventListener('pointerleave', () => {
-      this.loupeEl.hidden = true;
-    });
-    this.viewportEl.addEventListener('touchmove', (e) => {
-      if (this.mode === 'loupe' && e.touches && e.touches.length === 1) {
-        e.preventDefault();
-        moveLoupe(e.touches[0].clientX, e.touches[0].clientY);
+      if (this.pointers.has(e.pointerId)) {
+        this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       }
-    }, { passive: false });
+
+      if (this.pointers.size === 2 && this.pinchStartDist > 0) {
+        const pts = [...this.pointers.values()];
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const midX = (pts[0].x + pts[1].x) / 2;
+        const midY = (pts[0].y + pts[1].y) / 2;
+        this.zoomAt(this.pinchStartScale * (dist / this.pinchStartDist), midX, midY, false);
+        return;
+      }
+
+      if (this.loupeActive) {
+        this.moveLoupe(e.clientX, e.clientY);
+        return;
+      }
+
+      if (!this.dragging) return;
+      const dx = e.clientX - this.dragStart.x;
+      const dy = e.clientY - this.dragStart.y;
+      if (Math.hypot(dx, dy) > 4) this.dragMoved = true;
+      this.tx = this.dragStart.tx + dx;
+      this.ty = this.dragStart.ty + dy;
+      this.applyTransform(false);
+    });
+
+    const endPointer = (e) => {
+      this.pointers.delete(e.pointerId);
+      if (this.pointers.size < 2) this.pinchStartDist = 0;
+      if (this.dragging) {
+        this.dragging = false;
+        this.applyTransform(true);
+      }
+    };
+    this.viewportEl.addEventListener('pointerup', endPointer);
+    this.viewportEl.addEventListener('pointercancel', endPointer);
+    this.viewportEl.addEventListener('pointerleave', () => {
+      if (this.loupeActive) this.loupeEl.hidden = true;
+    });
+
+    // Teclas de acceso rápido
+    document.addEventListener('keydown', (e) => {
+      if (!this.overlay.classList.contains('active')) return;
+      if (e.key === 'Escape') {
+        if (this.loupeActive) this.setLoupe(false);
+        else if (this.scale > 1.05) this.resetZoom();
+        else this.close();
+      } else if (e.key === '+' || e.key === '=') {
+        this.zoomAt(this.scale * 1.35);
+      } else if (e.key === '-') {
+        this.zoomAt(this.scale / 1.35);
+      } else if (e.key === '0') {
+        this.resetZoom();
+      }
+    });
   }
 
   open(initialMode = 'clean') {
     if (!this.letter || !this.overlay) return;
-    this.kickerEl.textContent = this.letter.kicker || '';
-    this.titleEl.textContent = this.letter.title || '';
     this.imgEl.src = this.letter.image;
-    this.imgEl.alt = this.letter.caption || this.letter.title || '';
-    if (this.tabCleanEl && this.letter.cleanTabLabel) {
-      this.tabCleanEl.textContent = this.letter.cleanTabLabel;
-    }
-    if (this.tabLoupeEl && this.letter.loupeTabLabel) {
-      this.tabLoupeEl.textContent = this.letter.loupeTabLabel;
-    }
-
+    this.imgEl.alt = this.letter.caption || this.letter.title || 'Carta ilustrada';
     this.overlay.classList.add('active');
-    this.setMode(initialMode === 'loupe' ? 'loupe' : 'clean');
+    this.resetZoom();
+    this.setLoupe(initialMode === 'loupe');
   }
 
   close() {
     if (!this.overlay) return;
     this.overlay.classList.remove('active');
-    this.loupeEl.hidden = true;
-  }
-
-  setMode(mode) {
-    this.mode = mode === 'loupe' ? 'loupe' : 'clean';
-    this.overlay.setAttribute('data-explorer-mode', this.mode);
-    this.overlay.querySelectorAll('.codex-mode-btn').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.getAttribute('data-mode') === this.mode);
-    });
-    if (this.mode !== 'loupe') {
-      this.loupeEl.hidden = true;
-    }
-    if (this.captionEl) {
-      this.captionEl.textContent = this.mode === 'loupe'
-        ? (this.letter.loupeHint || this.letter.caption || '')
-        : (this.letter.caption || '');
-    }
+    this.setLoupe(false);
+    this.resetZoom();
   }
 }
