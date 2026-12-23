@@ -8,7 +8,7 @@
 
 import './styles/book.css';
 import { PageFlip } from 'page-flip';
-import { bookMetadata, manuscriptLetter, chapters } from './chapters/chaptersData.js';
+import { bookMetadata, manuscriptLetters, chapters } from './chapters/chaptersData.js';
 import { VitalPulseCanvas } from './components/VitalPulseCanvas.js';
 import { AudioController } from './components/AudioController.js';
 import { BookRenderer } from './components/BookRenderer.js';
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const pulseEffect = new VitalPulseCanvas('petals-canvas');
   const audioController = new AudioController({});
   const lightbox = new Lightbox();
-  const manuscriptViewer = new AlejaManuscriptViewer(manuscriptLetter);
+  const manuscriptViewer = new AlejaManuscriptViewer(manuscriptLetters);
 
   const renderer = new BookRenderer('flipbook');
   renderer.render();
@@ -210,8 +210,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (manuscriptTrigger) {
       e.preventDefault();
       e.stopPropagation();
-      const mode = manuscriptTrigger.getAttribute('data-open-manuscript') || 'clean';
-      manuscriptViewer.open(mode);
+      const raw = manuscriptTrigger.getAttribute('data-open-manuscript');
+      const letterIdx = raw !== null && !isNaN(parseInt(raw, 10)) ? parseInt(raw, 10) : 0;
+      manuscriptViewer.open(letterIdx, 'clean');
       return;
     }
 

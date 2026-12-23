@@ -9,8 +9,9 @@
  */
 
 export class AlejaManuscriptViewer {
-  constructor(letterConfig = null) {
-    this.letter = letterConfig;
+  constructor(letters = []) {
+    this.letters = Array.isArray(letters) ? letters : (letters ? [letters] : []);
+    this.activeLetterIndex = 0;
     this.scale = 1;
     this.tx = 0;
     this.ty = 0;
@@ -25,9 +26,13 @@ export class AlejaManuscriptViewer {
     this.pinchStartScale = 1;
     this.lastTapTime = 0;
 
-    if (this.letter) {
+    if (this.letters.length > 0) {
       this.createDom();
     }
+  }
+
+  get letter() {
+    return this.letters[this.activeLetterIndex] || null;
   }
 
   createDom() {
@@ -320,10 +325,22 @@ export class AlejaManuscriptViewer {
     });
   }
 
-  open(initialMode = 'clean') {
-    if (!this.letter || !this.overlay) return;
-    this.imgEl.src = this.letter.image;
-    this.imgEl.alt = this.letter.caption || this.letter.title || 'Carta ilustrada';
+  open(letterIndex = 0, initialMode = 'clean') {
+    if (typeof letterIndex === 'string') {
+      initialMode = letterIndex;
+      letterIndex = 0;
+    }
+    this.activeLetterIndex = Math.max(0, Math.min(this.letters.length - 1, letterIndex || 0));
+    const current = this.letter;
+    if (!current || !this.overlay) return;
+    this.canvasEl.style.aspectRatio = current.aspectRatio || '2814 / 1536';
+    this.imgEl.onload = () => {
+      if (this.imgEl.naturalWidth && this.imgEl.naturalHeight) {
+        this.canvasEl.style.aspectRatio = `${this.imgEl.naturalWidth} / ${this.imgEl.naturalHeight}`;
+      }
+    };
+    this.imgEl.src = current.image;
+    this.imgEl.alt = current.caption || current.title || 'Carta ilustrada';
     this.overlay.classList.add('active');
     this.resetZoom();
     this.setLoupe(initialMode === 'loupe');

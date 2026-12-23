@@ -5,7 +5,7 @@
  * opacos, tipografía manuscrita en tinta natural y ajuste armónico alrededor de cada ramo botánico.
  */
 
-import { bookMetadata, manuscriptLetter, chapters, bookPages } from '../chapters/chaptersData.js';
+import { bookMetadata, manuscriptLetter, manuscriptLetters, chapters, bookPages } from '../chapters/chaptersData.js';
 
 export class BookRenderer {
   constructor(containerId) {
@@ -254,8 +254,11 @@ export class BookRenderer {
   }
 
   renderManuscriptLetterPlate(data) {
-    const imgSrc = manuscriptLetter?.image || '';
-    const caption = manuscriptLetter?.caption || '';
+    const letterIdx = data.letterIndex ?? 0;
+    const letter = (Array.isArray(manuscriptLetters) && manuscriptLetters[letterIdx]) || manuscriptLetter;
+    const imgSrc = letter?.image || '';
+    const caption = letter?.caption || '';
+    const aspectRatio = letter?.aspectRatio || '2814 / 1536';
 
     return `
       <div class="plate-layout plate-manuscript-aleja">
@@ -264,8 +267,8 @@ export class BookRenderer {
         </header>
 
         <div class="codex-miniature-stage aleja-letter-stage">
-          <div class="codex-parchment-mount clean-photo-frame" data-open-manuscript="clean" title="${data.zoomHint}">
-            <div class="codex-miniature-viewport">
+          <div class="codex-parchment-mount clean-photo-frame" data-open-manuscript="${letterIdx}" title="${data.zoomHint}">
+            <div class="codex-miniature-viewport" style="aspect-ratio: ${aspectRatio};">
               <img src="${imgSrc}" alt="${caption}" class="codex-miniature-img" loading="eager" />
               <div class="photo-emulsion-sheen"></div>
               <span class="photo-magnify-pill" aria-hidden="true">${data.zoomHint}</span>
@@ -276,7 +279,7 @@ export class BookRenderer {
           </div>
 
           <div class="codex-ink-actions aleja-ink-actions">
-            <button type="button" class="ink-action-link is-primary" data-open-manuscript="clean">
+            <button type="button" class="ink-action-link is-primary" data-open-manuscript="${letterIdx}">
               <span>✦ ${data.ctaPrimary}</span>
             </button>
           </div>

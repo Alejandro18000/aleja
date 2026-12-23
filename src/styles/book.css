@@ -2059,8 +2059,8 @@ html, body {
   padding: 0 2px 0 0;
 }
 
-/* Pág. 07 Navidad: centrar folio 07 entre los dos ramos inferiores */
-.page-num-7 .sheet-folio-bar {
+/* Pág. 09 Navidad: centrar folio 09 entre los dos ramos inferiores */
+.page-num-9 .sheet-folio-bar {
   justify-content: center;
 }
 
@@ -2075,7 +2075,11 @@ html, body {
   shape-outside: polygon(100% 50%, 66% 56%, 28% 70%, 0 82%, 0 100%, 100% 100%);
 }
 
-/* Pág. 06 Incondicional (aleja_gouache_02, TL+BR — BL 100% libre para el 4to párrafo) */
+/* Pág. 06 Lo importante que eres para mí (aleja_gouache_02, TL+BR — BL 100% libre) */
+.page-num-6 .prose-chapter-heading {
+  font-size: clamp(0.94rem, 1.15vw, 1.1rem);
+  line-height: 1.22;
+}
 .page-num-6 .art-wrap-left {
   width: 44%;
   shape-outside: polygon(0 0, 100% 0, 82% 18%, 62% 34%, 38% 46%, 0 50%);
@@ -2085,32 +2089,42 @@ html, body {
   shape-outside: polygon(100% 50%, 54% 56%, 38% 68%, 14% 80%, 0 90%, 0 100%, 100% 100%);
 }
 
-/* Pág. 08 Navidad (aleja_page_08, TR+BL — BR 100% libre para el 3er párrafo) */
+/* Pág. 08 Cumpleaños 2026 (aleja_cumple_recto, TR+BL — BR 100% libre) */
 .page-num-8 .art-wrap-right {
+  width: 46%;
+  shape-outside: polygon(4% 0, 100% 0, 100% 48%, 66% 42%, 44% 26%, 12% 16%);
+}
+.page-num-8 .art-wrap-left {
+  width: 44%;
+  shape-outside: polygon(0 58%, 46% 62%, 78% 74%, 100% 86%, 100% 100%, 0 100%);
+}
+
+/* Pág. 10 Navidad (aleja_page_08, TR+BL — BR 100% libre para el 3er párrafo) */
+.page-num-10 .art-wrap-right {
   width: 46%;
   shape-outside: polygon(6% 0, 100% 0, 100% 42%, 66% 36%, 52% 24%, 14% 14%);
 }
-.page-num-8 .art-wrap-left {
+.page-num-10 .art-wrap-left {
   width: 46%;
   shape-outside: polygon(0 58%, 42% 64%, 64% 74%, 100% 84%, 100% 100%, 0 100%);
 }
 
-/* Pág. 10 Fin de Año (aleja_page_10, TR+BL — BR 100% libre) */
-.page-num-10 .art-wrap-right {
+/* Pág. 12 El orgullo de verte crecer (aleja_page_10, TR+BL — BR 100% libre) */
+.page-num-12 .art-wrap-right {
   width: 46%;
   shape-outside: polygon(8% 0, 100% 0, 100% 42%, 64% 36%, 50% 24%, 18% 12%);
 }
-.page-num-10 .art-wrap-left {
+.page-num-12 .art-wrap-left {
   width: 46%;
   shape-outside: polygon(0 60%, 50% 66%, 60% 76%, 100% 86%, 100% 100%, 0 100%);
 }
 
-/* Pág. 12 Para Toda la Vida (aleja_gouache_05, TR+BL — BR 100% libre) */
-.page-num-12 .art-wrap-right {
+/* Pág. 14 Las aventuras que nos faltan (aleja_gouache_05, TR+BL — BR 100% libre) */
+.page-num-14 .art-wrap-right {
   width: 48%;
   shape-outside: polygon(6% 0, 100% 0, 100% 46%, 58% 40%, 40% 26%, 12% 14%);
 }
-.page-num-12 .art-wrap-left {
+.page-num-14 .art-wrap-left {
   width: 48%;
   shape-outside: polygon(0 54%, 38% 60%, 62% 72%, 96% 84%, 100% 100%, 0 100%);
 }
@@ -2143,7 +2157,7 @@ html, body {
   margin-bottom: 10px;
 }
 
-/* Pág. 06 Incondicional (4 párrafos) y Pág. 08 Navidad (3 párrafos): cómodos y sin scroll */
+/* Pág. 06 (4 párrafos), Pág. 08 Cumpleaños 2026 (4 párrafos) y Pág. 10 Navidad (3 párrafos) */
 .page-num-6 .prose-editorial-layout.is-compact-prose .prose-paragraph {
   font-size: clamp(0.9rem, 1vw, 0.98rem);
   line-height: 1.26;
@@ -2151,6 +2165,12 @@ html, body {
 }
 
 .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+  font-size: clamp(0.94rem, 1.05vw, 1.02rem);
+  line-height: 1.28;
+  margin-bottom: 7px;
+}
+
+.page-num-10 .prose-editorial-layout.is-compact-prose .prose-paragraph {
   font-size: clamp(0.96rem, 1.08vw, 1.06rem);
   line-height: 1.3;
   margin-bottom: 8px;
@@ -2166,7 +2186,8 @@ html, body {
 }
 
 .page-num-8 .prose-closing-signature,
-.page-num-12 .prose-closing-signature {
+.page-num-10 .prose-closing-signature,
+.page-num-14 .prose-closing-signature {
   text-align: right;
   padding-right: 10px;
 }
@@ -2220,12 +2241,18 @@ html, body {
   }
 
   .page-num-6 .prose-editorial-layout.is-compact-prose .prose-paragraph {
-    font-size: 0.81rem;
-    line-height: 1.2;
+    font-size: 0.8rem;
+    line-height: 1.19;
     margin-bottom: 4.5px;
   }
 
   .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+    font-size: 0.86rem;
+    line-height: 1.23;
+    margin-bottom: 5.5px;
+  }
+
+  .page-num-10 .prose-editorial-layout.is-compact-prose .prose-paragraph {
     font-size: 0.88rem;
     line-height: 1.24;
     margin-bottom: 6px;
@@ -2271,7 +2298,8 @@ html, body {
     margin-bottom: 5px;
   }
 
-  .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+  .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph,
+  .page-num-10 .prose-editorial-layout.is-compact-prose .prose-paragraph {
     font-size: 0.84rem;
     line-height: 1.24;
     margin-bottom: 6px;
@@ -2501,20 +2529,20 @@ html, body {
 }
 
 /* ============================================================
-   LÁMINAS FOTOGRÁFICAS BOTÁNICAS (PÁGS. 03, 07, 09, 11)
+   LÁMINAS FOTOGRÁFICAS BOTÁNICAS (PÁGS. 03, 09, 11, 13)
    ============================================================ */
 .page-num-3 .plate-stage,
-.page-num-7 .plate-stage,
 .page-num-9 .plate-stage,
-.page-num-11 .plate-stage {
+.page-num-11 .plate-stage,
+.page-num-13 .plate-stage {
   padding: 12px 6px 10px;
   justify-content: center;
   align-items: center;
 }
 
-.page-num-7 .plate-top-meta,
 .page-num-9 .plate-top-meta,
-.page-num-11 .plate-top-meta {
+.page-num-11 .plate-top-meta,
+.page-num-13 .plate-top-meta {
   max-width: 58%;
 }
 
@@ -2636,13 +2664,13 @@ html, body {
   transform: rotate(-2.2deg);
 }
 
-/* Pág. 09 (tr_bl): esquivar flores arriba-derecha y copa abajo-izquierda */
-.page-num-9 .instant-polaroid.pol-a {
+/* Pág. 11 (tr_bl): esquivar flores arriba-derecha y copa abajo-izquierda */
+.page-num-11 .instant-polaroid.pol-a {
   align-self: flex-start;
   margin-left: 14px;
   transform: rotate(-2deg);
 }
-.page-num-9 .instant-polaroid.pol-b {
+.page-num-11 .instant-polaroid.pol-b {
   align-self: flex-end;
   margin-right: 14px;
   margin-top: -18px;
@@ -2790,7 +2818,7 @@ html, body {
   }
 
   .page-num-3 .instant-polaroid.pol-b,
-  .page-num-9 .instant-polaroid.pol-b {
+  .page-num-11 .instant-polaroid.pol-b {
     margin-top: -12px;
   }
 
@@ -2827,8 +2855,8 @@ html, body {
 
   .page-num-3 .instant-polaroid.pol-a,
   .page-num-3 .instant-polaroid.pol-b,
-  .page-num-9 .instant-polaroid.pol-a,
-  .page-num-9 .instant-polaroid.pol-b {
+  .page-num-11 .instant-polaroid.pol-a,
+  .page-num-11 .instant-polaroid.pol-b {
     align-self: center;
     margin-left: 0;
     margin-right: 0;
