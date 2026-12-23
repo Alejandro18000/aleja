@@ -333,6 +333,7 @@ export class AlejaManuscriptViewer {
     this.activeLetterIndex = Math.max(0, Math.min(this.letters.length - 1, letterIndex || 0));
     const current = this.letter;
     if (!current || !this.overlay) return;
+    this.canvasEl.classList.toggle('is-portrait', Boolean(current.isPortrait));
     this.canvasEl.style.aspectRatio = current.aspectRatio || '2814 / 1536';
     this.imgEl.onload = () => {
       if (this.imgEl.naturalWidth && this.imgEl.naturalHeight) {

@@ -259,15 +259,22 @@ export class BookRenderer {
     const imgSrc = letter?.image || '';
     const caption = letter?.caption || '';
     const aspectRatio = letter?.aspectRatio || '2814 / 1536';
+    const isPortrait = Boolean(letter?.isPortrait);
+    let isTallPortrait = false;
+    if (isPortrait && aspectRatio.includes('/')) {
+      const [rw, rh] = aspectRatio.split('/').map((v) => parseFloat(v.trim()));
+      if (rw && rh && rw / rh < 0.65) isTallPortrait = true;
+    }
+    const portraitClasses = `${isPortrait ? 'is-portrait-letter' : ''} ${isTallPortrait ? 'is-tall-portrait' : ''}`.trim();
 
     return `
-      <div class="plate-layout plate-manuscript-aleja">
+      <div class="plate-layout plate-manuscript-aleja ${portraitClasses}">
         <header class="plate-top-meta is-right-biased">
           <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
         </header>
 
         <div class="codex-miniature-stage aleja-letter-stage">
-          <div class="codex-parchment-mount clean-photo-frame" data-open-manuscript="${letterIdx}" title="${data.zoomHint}">
+          <div class="codex-parchment-mount clean-photo-frame ${portraitClasses}" data-open-manuscript="${letterIdx}" title="${data.zoomHint}">
             <div class="codex-miniature-viewport" style="aspect-ratio: ${aspectRatio};">
               <img src="${imgSrc}" alt="${caption}" class="codex-miniature-img" loading="eager" />
               <div class="photo-emulsion-sheen"></div>
@@ -426,9 +433,10 @@ export class BookRenderer {
     }).join('');
 
     const compactClass = data.isCompactProse ? 'is-compact-prose' : '';
+    const denseClass = data.isDenseLetter ? 'is-dense-letter' : '';
 
     return `
-      <article class="prose-editorial-layout ${compactClass}">
+      <article class="prose-editorial-layout ${compactClass} ${denseClass}">
         <div class="prose-flow-wrap">
           <div class="art-wrap-left" aria-hidden="true"></div>
           <div class="art-wrap-right" aria-hidden="true"></div>

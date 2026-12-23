@@ -764,56 +764,68 @@ html, body {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 6px;
-  padding-top: 46px;
-  padding-bottom: 106px;
+  gap: 1.5px;
+  padding-top: 20px;
+  padding-bottom: 128px;
 }
 
 .toc-header-block {
-  max-width: 58%;
+  max-width: 56%;
   border-bottom: 1px solid var(--cotton-border);
-  padding-bottom: 6px;
+  padding-bottom: 4px;
 }
 
-.toc-editorial-item:nth-child(-n+2) {
-  padding-right: 122px;
+.toc-editorial-item:nth-child(1) {
+  padding-right: 124px;
+}
+
+.toc-editorial-item:nth-child(2) {
+  padding-right: 132px;
 }
 
 .toc-editorial-item:nth-child(3) {
-  padding-right: 68px;
+  padding-right: 108px;
+}
+
+.toc-editorial-item:nth-child(4) {
+  padding-right: 84px;
+}
+
+.toc-editorial-item:nth-child(5) {
+  padding-right: 54px;
 }
 
 .toc-display-title {
   font-family: var(--font-hand-title);
   font-weight: 400;
-  font-size: 1.18rem;
+  font-size: 1.14rem;
   letter-spacing: 0.01em;
   color: var(--ink-gall-dark);
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .toc-display-subtitle {
   font-family: var(--font-hand-body);
-  font-size: 1.04rem;
-  line-height: 1.22;
+  font-size: 0.98rem;
+  line-height: 1.18;
   color: var(--ink-gall-warm);
 }
 
 .toc-items-stack {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  margin-top: 4px;
+  gap: 1px;
+  margin-top: 2px;
 }
 
 .toc-editorial-item {
   display: flex;
   align-items: baseline;
-  gap: 9px;
+  gap: 8px;
   width: 100%;
   background: transparent;
   border: none;
-  padding: 4px 6px;
+  padding: 2px 5px;
   border-radius: 3px;
   text-align: left;
   cursor: pointer;
@@ -842,8 +854,8 @@ html, body {
 .toc-ch-name {
   font-family: var(--font-hand-body);
   font-weight: 600;
-  font-size: 1.12rem;
-  line-height: 1.14;
+  font-size: 1.04rem;
+  line-height: 1.1;
   color: var(--ink-gall-dark);
 }
 
@@ -1418,20 +1430,20 @@ html, body {
   shape-outside: polygon(0 0, 100% 0, 90% 34%, 56% 68%, 26% 100%, 0 100%);
 }
 
-/* Ajuste compacto para Pág. 08 (carta de Navidad de 3 párrafos alrededor del muérdago arriba-derecha y farol abajo-izquierda) */
-.page-num-8.layout-tr_bl .prose-editorial-layout.is-compact-prose .aleja-corner-wrap {
+/* Ajuste compacto para Pág. 16 (carta de Navidad 2026 de 3 párrafos) */
+.page-num-16.layout-tr_bl .prose-editorial-layout.is-compact-prose .aleja-corner-wrap {
   width: 48%;
   height: 38%;
   shape-outside: polygon(4% 0, 100% 0, 100% 100%, 70% 100%, 44% 64%, 10% 22%);
 }
 
-.page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+.page-num-16 .prose-editorial-layout.is-compact-prose .prose-paragraph {
   font-size: clamp(0.88rem, 0.96vw, 0.94rem);
   line-height: 1.24;
   margin-bottom: 6px;
 }
 
-.page-num-8 .prose-footer-vignette.has-painted-scene {
+.page-num-16 .prose-footer-vignette.has-painted-scene {
   min-height: 158px;
 }
 
@@ -1830,52 +1842,64 @@ html, body {
   }
 
   .toc-kinfolk-layout {
-    padding-top: 22px;
-    padding-bottom: 112px;
-    gap: 2px;
+    padding-top: 16px;
+    padding-bottom: 108px;
+    gap: 1px;
   }
 
   .toc-header-block {
     max-width: 64%;
-    padding-bottom: 3px;
+    padding-bottom: 2px;
   }
 
   .toc-display-title {
-    font-size: 1.06rem;
+    font-size: 1.02rem;
     margin-top: 1px;
   }
 
   .toc-display-subtitle {
-    font-size: 0.92rem;
-    line-height: 1.15;
-  }
-
-  .toc-items-stack {
-    gap: 1px;
-    margin-top: 2px;
-  }
-
-  .toc-editorial-item {
-    padding: 2px 4px;
-    gap: 7px;
-  }
-
-  .toc-editorial-item:nth-child(-n+2) {
-    padding-right: 100px;
-  }
-
-  .toc-editorial-item:nth-child(3) {
-    padding-right: 48px;
-  }
-
-  .toc-ch-name {
-    font-size: 1rem;
+    font-size: 0.86rem;
     line-height: 1.1;
   }
 
+  .toc-items-stack {
+    gap: 0.5px;
+    margin-top: 1px;
+  }
+
+  .toc-editorial-item {
+    padding: 1px 4px;
+    gap: 6px;
+  }
+
+  .toc-editorial-item:nth-child(1) {
+    padding-right: 112px;
+  }
+
+  .toc-editorial-item:nth-child(2) {
+    padding-right: 124px;
+  }
+
+  .toc-editorial-item:nth-child(3) {
+    padding-right: 106px;
+  }
+
+  .toc-editorial-item:nth-child(4) {
+    padding-right: 84px;
+  }
+
+  .toc-editorial-item:nth-child(5) {
+    padding-right: 56px;
+  }
+
+  .toc-ch-name {
+    font-size: 0.91rem;
+    line-height: 1.06;
+  }
+
   .toc-ch-sub {
-    font-size: 0.56rem;
-    line-height: 1.12;
+    font-size: 0.52rem;
+    line-height: 1.06;
   }
 
   .ex-libris-layout {
@@ -1912,18 +1936,18 @@ html, body {
     height: 29%;
   }
 
-  .page-num-8.layout-tr_bl .prose-editorial-layout.is-compact-prose .aleja-corner-wrap {
+  .page-num-16.layout-tr_bl .prose-editorial-layout.is-compact-prose .aleja-corner-wrap {
     width: 46%;
     height: 34%;
   }
 
-  .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+  .page-num-16 .prose-editorial-layout.is-compact-prose .prose-paragraph {
     font-size: 0.78rem;
     line-height: 1.16;
     margin-bottom: 4.5px;
   }
 
-  .page-num-8 .prose-footer-vignette.has-painted-scene {
+  .page-num-16 .prose-footer-vignette.has-painted-scene {
     min-height: 142px;
   }
 
@@ -2059,8 +2083,8 @@ html, body {
   padding: 0 2px 0 0;
 }
 
-/* Pág. 09 Navidad: centrar folio 09 entre los dos ramos inferiores */
-.page-num-9 .sheet-folio-bar {
+/* Pág. 15 Navidad 2026: centrar folio 15 entre los dos ramos inferiores */
+.page-num-15 .sheet-folio-bar {
   justify-content: center;
 }
 
@@ -2075,56 +2099,80 @@ html, body {
   shape-outside: polygon(100% 50%, 66% 56%, 28% 70%, 0 82%, 0 100%, 100% 100%);
 }
 
-/* Pág. 06 Lo importante que eres para mí (aleja_gouache_02, TL+BR — BL 100% libre) */
-.page-num-6 .prose-chapter-heading {
-  font-size: clamp(0.94rem, 1.15vw, 1.1rem);
-  line-height: 1.22;
+/* Pág. 06 Años de risas y recuerdos (aleja_recuerdos_recto, TR+BL) */
+.page-num-6 .art-wrap-right {
+  width: 46%;
+  shape-outside: polygon(0 0, 100% 0, 100% 42%, 70% 34%, 38% 24%, 4% 14%);
 }
 .page-num-6 .art-wrap-left {
   width: 44%;
+  shape-outside: polygon(0 60%, 34% 66%, 60% 76%, 98% 86%, 100% 100%, 0 100%);
+}
+
+/* Pág. 08 Lo importante que eres para mí (aleja_gouache_02, TL+BR — BL 100% libre) */
+.page-num-8 .prose-chapter-heading {
+  font-size: clamp(0.94rem, 1.15vw, 1.1rem);
+  line-height: 1.22;
+}
+.page-num-8 .art-wrap-left {
+  width: 44%;
   shape-outside: polygon(0 0, 100% 0, 82% 18%, 62% 34%, 38% 46%, 0 50%);
 }
-.page-num-6 .art-wrap-right {
+.page-num-8 .art-wrap-right {
   width: 46%;
   shape-outside: polygon(100% 50%, 54% 56%, 38% 68%, 14% 80%, 0 90%, 0 100%, 100% 100%);
 }
 
-/* Pág. 08 Cumpleaños 2026 (aleja_cumple_recto, TR+BL — BR 100% libre) */
-.page-num-8 .art-wrap-right {
+/* Pág. 10 Navidad 2025 (aleja_nav25_recto, TR+BL — 5 párrafos densos) */
+.page-num-10 .art-wrap-right {
+  width: 40%;
+  shape-outside: polygon(6% 0, 100% 0, 100% 40%, 60% 34%, 40% 24%, 2% 14%);
+}
+.page-num-10 .art-wrap-left {
+  width: 48%;
+  shape-outside: polygon(0 69%, 94% 72%, 100% 84%, 98% 100%, 0 100%);
+}
+
+/* Pág. 12 Cumpleaños 2026 (aleja_cumple_recto, TR+BL — BR 100% libre) */
+.page-num-12 .art-wrap-right {
   width: 46%;
   shape-outside: polygon(4% 0, 100% 0, 100% 48%, 66% 42%, 44% 26%, 12% 16%);
 }
-.page-num-8 .art-wrap-left {
+.page-num-12 .art-wrap-left {
   width: 44%;
   shape-outside: polygon(0 58%, 46% 62%, 78% 74%, 100% 86%, 100% 100%, 0 100%);
 }
 
-/* Pág. 10 Navidad (aleja_page_08, TR+BL — BR 100% libre para el 3er párrafo) */
-.page-num-10 .art-wrap-right {
-  width: 46%;
-  shape-outside: polygon(6% 0, 100% 0, 100% 42%, 66% 36%, 52% 24%, 14% 14%);
-}
-.page-num-10 .art-wrap-left {
-  width: 46%;
-  shape-outside: polygon(0 58%, 42% 64%, 64% 74%, 100% 84%, 100% 100%, 0 100%);
-}
-
-/* Pág. 12 El orgullo de verte crecer (aleja_page_10, TR+BL — BR 100% libre) */
-.page-num-12 .art-wrap-right {
+/* Pág. 14 El orgullo de verte crecer (aleja_page_10, TR+BL — BR 100% libre) */
+.page-num-14 .art-wrap-right {
   width: 46%;
   shape-outside: polygon(8% 0, 100% 0, 100% 42%, 64% 36%, 50% 24%, 18% 12%);
 }
-.page-num-12 .art-wrap-left {
+.page-num-14 .art-wrap-left {
   width: 46%;
   shape-outside: polygon(0 60%, 50% 66%, 60% 76%, 100% 86%, 100% 100%, 0 100%);
 }
 
-/* Pág. 14 Las aventuras que nos faltan (aleja_gouache_05, TR+BL — BR 100% libre) */
-.page-num-14 .art-wrap-right {
-  width: 48%;
-  shape-outside: polygon(6% 0, 100% 0, 100% 46%, 58% 40%, 40% 26%, 12% 14%);
+/* Pág. 16 Navidad 2026 (aleja_page_08, TR+BL — BR 100% libre para el 3er párrafo) */
+.page-num-16 .art-wrap-right {
+  width: 46%;
+  shape-outside: polygon(6% 0, 100% 0, 100% 42%, 66% 36%, 52% 24%, 14% 14%);
 }
-.page-num-14 .art-wrap-left {
+.page-num-16 .art-wrap-left {
+  width: 46%;
+  shape-outside: polygon(0 58%, 42% 64%, 64% 74%, 100% 84%, 100% 100%, 0 100%);
+}
+
+/* Pág. 18 Las aventuras que nos faltan (aleja_gouache_05, TR+BL — BR 100% libre) */
+.page-num-18 .prose-chapter-heading {
+  font-size: clamp(0.96rem, 1.2vw, 1.14rem);
+  max-width: 50%;
+}
+.page-num-18 .art-wrap-right {
+  width: 50%;
+  shape-outside: polygon(0 0, 100% 0, 100% 46%, 56% 40%, 38% 26%, 6% 12%);
+}
+.page-num-18 .art-wrap-left {
   width: 48%;
   shape-outside: polygon(0 54%, 38% 60%, 62% 72%, 96% 84%, 100% 100%, 0 100%);
 }
@@ -2157,20 +2205,35 @@ html, body {
   margin-bottom: 10px;
 }
 
-/* Pág. 06 (4 párrafos), Pág. 08 Cumpleaños 2026 (4 párrafos) y Pág. 10 Navidad (3 párrafos) */
-.page-num-6 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+/* Pág. 08 (4 párrafos), Pág. 10 Navidad 2025 (5 párrafos densos), Pág. 12 Cumpleaños 2026 (4 párrafos) y Pág. 16 Navidad 2026 (3 párrafos) */
+.page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
   font-size: clamp(0.9rem, 1vw, 0.98rem);
   line-height: 1.26;
   margin-bottom: 6.5px;
 }
 
-.page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+.page-num-10 .prose-editorial-layout.is-dense-letter .prose-title-group {
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+.page-num-10 .prose-editorial-layout.is-dense-letter .prose-chapter-heading {
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+}
+
+.page-num-10 .prose-editorial-layout.is-dense-letter .prose-paragraph {
+  font-size: clamp(0.77rem, 0.86vw, 0.85rem);
+  line-height: 1.2;
+  margin-bottom: 4.5px;
+}
+
+.page-num-12 .prose-editorial-layout.is-compact-prose .prose-paragraph {
   font-size: clamp(0.94rem, 1.05vw, 1.02rem);
   line-height: 1.28;
   margin-bottom: 7px;
 }
 
-.page-num-10 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+.page-num-16 .prose-editorial-layout.is-compact-prose .prose-paragraph {
   font-size: clamp(0.96rem, 1.08vw, 1.06rem);
   line-height: 1.3;
   margin-bottom: 8px;
@@ -2185,11 +2248,27 @@ html, body {
   text-align: left;
 }
 
-.page-num-8 .prose-closing-signature,
-.page-num-10 .prose-closing-signature,
-.page-num-14 .prose-closing-signature {
+.page-num-12 .prose-closing-signature,
+.page-num-16 .prose-closing-signature,
+.page-num-18 .prose-closing-signature {
   text-align: right;
   padding-right: 10px;
+}
+
+/* Montajes verticales (portrait & tall 9:16 portrait) */
+.codex-parchment-mount.is-portrait-letter {
+  width: min(64%, 242px);
+  margin: 0 auto;
+}
+
+.codex-parchment-mount.is-tall-portrait {
+  width: min(56%, 212px);
+  margin: 0 auto;
+}
+
+.codex-parchment-mount.is-portrait-letter .codex-miniature-viewport {
+  max-height: clamp(300px, 49vh, 390px);
+  margin: 0 auto;
 }
 
 /* Láminas izquierda: rótulo único y carta más grande */
@@ -2240,19 +2319,25 @@ html, body {
     margin-bottom: 7px;
   }
 
-  .page-num-6 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+  .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
     font-size: 0.8rem;
     line-height: 1.19;
     margin-bottom: 4.5px;
   }
 
-  .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+  .page-num-10 .prose-editorial-layout.is-dense-letter .prose-paragraph {
+    font-size: 0.7rem;
+    line-height: 1.14;
+    margin-bottom: 3.5px;
+  }
+
+  .page-num-12 .prose-editorial-layout.is-compact-prose .prose-paragraph {
     font-size: 0.86rem;
     line-height: 1.23;
     margin-bottom: 5.5px;
   }
 
-  .page-num-10 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+  .page-num-16 .prose-editorial-layout.is-compact-prose .prose-paragraph {
     font-size: 0.88rem;
     line-height: 1.24;
     margin-bottom: 6px;
@@ -2292,14 +2377,20 @@ html, body {
     line-height: 1.34;
   }
 
-  .page-num-6 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+  .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph {
     font-size: 0.78rem;
     line-height: 1.2;
     margin-bottom: 5px;
   }
 
-  .page-num-8 .prose-editorial-layout.is-compact-prose .prose-paragraph,
-  .page-num-10 .prose-editorial-layout.is-compact-prose .prose-paragraph {
+  .page-num-10 .prose-editorial-layout.is-dense-letter .prose-paragraph {
+    font-size: 0.72rem;
+    line-height: 1.16;
+    margin-bottom: 4px;
+  }
+
+  .page-num-12 .prose-editorial-layout.is-compact-prose .prose-paragraph,
+  .page-num-16 .prose-editorial-layout.is-compact-prose .prose-paragraph {
     font-size: 0.84rem;
     line-height: 1.24;
     margin-bottom: 6px;
@@ -2398,6 +2489,12 @@ html, body {
   transform-origin: 50% 50%;
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+}
+
+.folio-canvas-wrap.is-portrait {
+  height: calc(100vh - 132px);
+  width: auto;
+  max-width: min(86vw, 680px);
 }
 
 .folio-canvas-wrap.is-dragging {
@@ -2529,20 +2626,21 @@ html, body {
 }
 
 /* ============================================================
-   LÁMINAS FOTOGRÁFICAS BOTÁNICAS (PÁGS. 03, 09, 11, 13)
+   LÁMINAS FOTOGRÁFICAS BOTÁNICAS (PÁGS. 03, 05, 13, 15, 17)
    ============================================================ */
 .page-num-3 .plate-stage,
-.page-num-9 .plate-stage,
-.page-num-11 .plate-stage,
-.page-num-13 .plate-stage {
+.page-num-5 .plate-stage,
+.page-num-13 .plate-stage,
+.page-num-15 .plate-stage,
+.page-num-17 .plate-stage {
   padding: 12px 6px 10px;
   justify-content: center;
   align-items: center;
 }
 
-.page-num-9 .plate-top-meta,
-.page-num-11 .plate-top-meta,
-.page-num-13 .plate-top-meta {
+.page-num-13 .plate-top-meta,
+.page-num-15 .plate-top-meta,
+.page-num-17 .plate-top-meta {
   max-width: 58%;
 }
 
@@ -2664,13 +2762,26 @@ html, body {
   transform: rotate(-2.2deg);
 }
 
-/* Pág. 11 (tr_bl): esquivar flores arriba-derecha y copa abajo-izquierda */
-.page-num-11 .instant-polaroid.pol-a {
+/* Pág. 05 (tl_br): Años de risas y recuerdos — fotos reales de salón y chaqueta de jean */
+.page-num-5 .instant-polaroid.pol-a {
+  align-self: flex-end;
+  margin-right: 14px;
+  transform: rotate(1.9deg);
+}
+.page-num-5 .instant-polaroid.pol-b {
+  align-self: flex-start;
+  margin-left: 14px;
+  margin-top: -16px;
+  transform: rotate(-2deg);
+}
+
+/* Pág. 13 (tr_bl): esquivar flores arriba-derecha y copa abajo-izquierda */
+.page-num-13 .instant-polaroid.pol-a {
   align-self: flex-start;
   margin-left: 14px;
   transform: rotate(-2deg);
 }
-.page-num-11 .instant-polaroid.pol-b {
+.page-num-13 .instant-polaroid.pol-b {
   align-self: flex-end;
   margin-right: 14px;
   margin-top: -18px;
@@ -2818,7 +2929,8 @@ html, body {
   }
 
   .page-num-3 .instant-polaroid.pol-b,
-  .page-num-11 .instant-polaroid.pol-b {
+  .page-num-5 .instant-polaroid.pol-b,
+  .page-num-13 .instant-polaroid.pol-b {
     margin-top: -12px;
   }
 
@@ -2855,8 +2967,10 @@ html, body {
 
   .page-num-3 .instant-polaroid.pol-a,
   .page-num-3 .instant-polaroid.pol-b,
-  .page-num-11 .instant-polaroid.pol-a,
-  .page-num-11 .instant-polaroid.pol-b {
+  .page-num-5 .instant-polaroid.pol-a,
+  .page-num-5 .instant-polaroid.pol-b,
+  .page-num-13 .instant-polaroid.pol-a,
+  .page-num-13 .instant-polaroid.pol-b {
     align-self: center;
     margin-left: 0;
     margin-right: 0;
