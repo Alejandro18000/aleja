@@ -2500,6 +2500,346 @@ html, body {
   }
 }
 
+/* ============================================================
+   LÁMINAS FOTOGRÁFICAS BOTÁNICAS (PÁGS. 03, 07, 09, 11)
+   ============================================================ */
+.page-num-3 .plate-stage,
+.page-num-7 .plate-stage,
+.page-num-9 .plate-stage,
+.page-num-11 .plate-stage {
+  padding: 12px 6px 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-num-7 .plate-top-meta,
+.page-num-9 .plate-top-meta,
+.page-num-11 .plate-top-meta {
+  max-width: 58%;
+}
+
+/* Paspartú museográfico en algodón cálido (Pág. 07 · Navidad) */
+.archival-passepartout {
+  position: relative;
+  z-index: 3;
+  background: var(--cotton-mat);
+  padding: 10px 10px 12px;
+  border: 1px solid rgba(186, 148, 138, 0.65);
+  box-shadow:
+    0 12px 26px rgba(48, 22, 26, 0.12),
+    0 2px 6px rgba(48, 22, 26, 0.06);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.archival-passepartout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(48, 22, 26, 0.18);
+}
+
+.archival-passepartout.is-portrait {
+  width: min(82%, 312px);
+}
+
+.photo-mount-inner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #f5ebe2;
+}
+
+.archival-img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.archival-passepartout:hover .archival-img,
+.instant-polaroid:hover .archival-img {
+  transform: scale(1.022);
+}
+
+.img-portrait {
+  aspect-ratio: 3 / 4;
+  max-height: clamp(290px, 46vh, 385px);
+}
+
+.passepartout-caption-row {
+  margin-top: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.caption-serif {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.78rem;
+  line-height: 1.24;
+  color: var(--ink-secondary);
+}
+
+.caption-hand {
+  font-family: var(--font-hand-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-carmine);
+  line-height: 1.15;
+}
+
+/* Díptico Polaroid con cinta washi (Pág. 03 y Pág. 09) */
+.diptych-polaroid-stage {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 6px 14px;
+}
+
+.instant-polaroid {
+  position: relative;
+  width: min(64%, 226px);
+  background: #fffcf8;
+  padding: 8px 8px 10px;
+  border: 1px solid rgba(196, 162, 152, 0.58);
+  box-shadow:
+    0 12px 24px rgba(52, 24, 30, 0.14),
+    0 2px 5px rgba(52, 24, 30, 0.08);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.instant-polaroid:hover {
+  z-index: 6;
+  transform: scale(1.03) rotate(0deg) !important;
+  box-shadow: 0 18px 34px rgba(52, 24, 30, 0.22);
+}
+
+/* Pág. 03 (tl_br): esquivar flores arriba-izquierda y perrito abajo-derecha */
+.page-num-3 .instant-polaroid.pol-a {
+  align-self: flex-end;
+  margin-right: 12px;
+  transform: rotate(2.1deg);
+}
+.page-num-3 .instant-polaroid.pol-b {
+  align-self: flex-start;
+  margin-left: 14px;
+  margin-top: -18px;
+  transform: rotate(-2.2deg);
+}
+
+/* Pág. 09 (tr_bl): esquivar flores arriba-derecha y copa abajo-izquierda */
+.page-num-9 .instant-polaroid.pol-a {
+  align-self: flex-start;
+  margin-left: 14px;
+  transform: rotate(-2deg);
+}
+.page-num-9 .instant-polaroid.pol-b {
+  align-self: flex-end;
+  margin-right: 14px;
+  margin-top: -18px;
+  transform: rotate(2.2deg);
+}
+
+.polaroid-window {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #f5ebe2;
+}
+
+.polaroid-window .archival-img {
+  aspect-ratio: 4 / 3.8;
+  max-height: clamp(148px, 23vh, 200px);
+}
+
+.page-num-3 .polaroid-window .archival-img {
+  aspect-ratio: 4 / 4.2;
+}
+
+.polaroid-hand-caption {
+  margin-top: 6px;
+  text-align: center;
+  font-family: var(--font-hand-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-gall-dark);
+  line-height: 1.15;
+}
+
+/* Cinta washi artesanal */
+.washi-strip {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 58px;
+  height: 15px;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: 1px;
+  box-shadow: 0 1px 3px rgba(52, 24, 30, 0.14);
+}
+
+.washi-blush {
+  background: rgba(232, 186, 180, 0.72);
+  border-left: 1px dashed rgba(255, 248, 244, 0.65);
+  border-right: 1px dashed rgba(255, 248, 244, 0.65);
+}
+
+.washi-sage {
+  background: rgba(182, 200, 184, 0.74);
+  transform: translateX(-50%) rotate(1.8deg);
+  border-left: 1px dashed rgba(255, 252, 248, 0.65);
+  border-right: 1px dashed rgba(255, 252, 248, 0.65);
+}
+
+/* Pág. 11 Dual: 1 foto protagonista + 1 recuadro reservado */
+.reunion-dual-stage {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 10px 8px;
+}
+
+.archival-passepartout.is-compact-dual {
+  width: min(76%, 272px);
+  padding: 8px 8px 9px;
+}
+
+.img-reunion-dual {
+  aspect-ratio: 4 / 3.5;
+  max-height: clamp(160px, 24vh, 212px);
+}
+
+.passepartout-caption-row.is-compact {
+  margin-top: 6px;
+}
+
+.passepartout-caption-row.is-compact .caption-serif {
+  font-size: 0.72rem;
+}
+
+.passepartout-caption-row.is-compact .caption-hand {
+  font-size: 0.92rem;
+}
+
+.reserved-photo-slot.is-dual {
+  width: min(76%, 268px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--cotton-mat);
+  padding: 7px 7px 8px;
+  border: 1px solid rgba(186, 148, 138, 0.52);
+  box-shadow: 0 8px 18px rgba(48, 22, 26, 0.08);
+}
+
+.reserved-empty-well.is-dual {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: clamp(92px, 14.5vh, 128px);
+}
+
+.reserved-center-emblem.is-dual svg {
+  width: 28px;
+  height: 28px;
+}
+
+.reserved-center-emblem.is-dual .reserved-plus-hint {
+  font-size: 0.44rem;
+  letter-spacing: 0.14em;
+}
+
+.reserved-official-caption.is-dual {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  line-height: 1.18;
+}
+
+@media (max-height: 790px) and (min-width: 861px) {
+  .archival-passepartout.is-portrait {
+    width: min(74%, 268px);
+  }
+
+  .img-portrait {
+    max-height: 312px;
+  }
+
+  .instant-polaroid {
+    width: min(58%, 196px);
+    padding: 6px 6px 8px;
+  }
+
+  .polaroid-window .archival-img {
+    max-height: 152px;
+  }
+
+  .page-num-3 .instant-polaroid.pol-b,
+  .page-num-9 .instant-polaroid.pol-b {
+    margin-top: -12px;
+  }
+
+  .polaroid-hand-caption {
+    font-size: 0.88rem;
+    margin-top: 4px;
+  }
+
+  .archival-passepartout.is-compact-dual {
+    width: min(68%, 236px);
+  }
+
+  .img-reunion-dual {
+    max-height: 170px;
+  }
+
+  .reserved-photo-slot.is-dual {
+    width: min(68%, 234px);
+  }
+
+  .reserved-empty-well.is-dual {
+    max-height: 98px;
+  }
+
+  .reserved-official-caption.is-dual {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .instant-polaroid {
+    width: min(78%, 228px);
+  }
+
+  .page-num-3 .instant-polaroid.pol-a,
+  .page-num-3 .instant-polaroid.pol-b,
+  .page-num-9 .instant-polaroid.pol-a,
+  .page-num-9 .instant-polaroid.pol-b {
+    align-self: center;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+  }
+
+  .diptych-polaroid-stage {
+    gap: 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .book-silk-ribbon,
   #flipbook.is-spread-revealing .aleja-painted-scene,

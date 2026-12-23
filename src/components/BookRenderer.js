@@ -114,6 +114,15 @@ export class BookRenderer {
       case 'poetic_chapter_plate':
         bodyHtml = this.renderPoeticChapterPlate(data);
         break;
+      case 'photo_plate_archival':
+        bodyHtml = this.renderPhotoPlateArchival(data);
+        break;
+      case 'photo_plate_diptych':
+        bodyHtml = this.renderPhotoPlateDiptych(data);
+        break;
+      case 'photo_plate_reunion_dual':
+        bodyHtml = this.renderPhotoPlateReunionDual(data);
+        break;
       case 'chapter_prose':
         bodyHtml = this.renderChapterProse(data);
         break;
@@ -292,6 +301,114 @@ export class BookRenderer {
             </svg>
           </div>
           <blockquote class="poetic-verso-quote">${data.plateQuote}</blockquote>
+        </div>
+      </div>
+    `;
+  }
+
+  renderPhotoPlateArchival(data) {
+    const objPos = data.objectPos || '50% 30%';
+    return `
+      <div class="plate-layout plate-archival">
+        <header class="plate-top-meta">
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
+        </header>
+
+        <div class="plate-stage">
+          <figure class="archival-passepartout is-portrait clean-photo-frame" data-full-img="${data.image}" data-caption="${data.caption}">
+            <div class="photo-mount-inner">
+              <span class="archival-corner ac-tl"></span>
+              <span class="archival-corner ac-tr"></span>
+              <span class="archival-corner ac-bl"></span>
+              <span class="archival-corner ac-br"></span>
+              <img src="${data.image}" alt="${data.caption}" class="archival-img img-portrait" style="object-position: ${objPos};" loading="eager" />
+              <div class="photo-emulsion-sheen"></div>
+              <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
+            </div>
+            <figcaption class="passepartout-caption-row">
+              <span class="caption-serif">${data.caption}</span>
+              <span class="caption-hand">${data.handNote}</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    `;
+  }
+
+  renderPhotoPlateDiptych(data) {
+    const posA = data.photoA.objectPos || '50% 22%';
+    const posB = data.photoB.objectPos || '50% 22%';
+    return `
+      <div class="plate-layout plate-diptych">
+        <header class="plate-top-meta">
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
+        </header>
+
+        <div class="diptych-polaroid-stage">
+          <figure class="instant-polaroid pol-a clean-photo-frame" data-full-img="${data.photoA.src}" data-caption="${data.photoA.caption}">
+            <span class="washi-strip washi-blush" aria-hidden="true"></span>
+            <div class="polaroid-window">
+              <img src="${data.photoA.src}" alt="${data.photoA.caption}" class="archival-img" style="object-position: ${posA};" loading="eager" />
+              <div class="photo-emulsion-sheen"></div>
+              <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
+            </div>
+            <figcaption class="polaroid-hand-caption">${data.photoA.handNote}</figcaption>
+          </figure>
+
+          <figure class="instant-polaroid pol-b clean-photo-frame" data-full-img="${data.photoB.src}" data-caption="${data.photoB.caption}">
+            <span class="washi-strip washi-sage" aria-hidden="true"></span>
+            <div class="polaroid-window">
+              <img src="${data.photoB.src}" alt="${data.photoB.caption}" class="archival-img" style="object-position: ${posB};" loading="eager" />
+              <div class="photo-emulsion-sheen"></div>
+              <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
+            </div>
+            <figcaption class="polaroid-hand-caption">${data.photoB.handNote}</figcaption>
+          </figure>
+        </div>
+      </div>
+    `;
+  }
+
+  renderPhotoPlateReunionDual(data) {
+    const objPos = data.photo.objectPos || '50% 40%';
+    return `
+      <div class="plate-layout plate-reunion-dual">
+        <header class="plate-top-meta">
+          <span class="plate-ch-tag">${data.plateLabel || data.chapterRoman}</span>
+        </header>
+
+        <div class="reunion-dual-stage">
+          <figure class="archival-passepartout is-compact-dual clean-photo-frame" data-full-img="${data.photo.src}" data-caption="${data.photo.caption}">
+            <span class="washi-strip washi-blush" aria-hidden="true"></span>
+            <div class="photo-mount-inner">
+              <img src="${data.photo.src}" alt="${data.photo.caption}" class="archival-img img-reunion-dual" style="object-position: ${objPos};" loading="eager" />
+              <div class="photo-emulsion-sheen"></div>
+              <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
+            </div>
+            <figcaption class="passepartout-caption-row is-compact">
+              <span class="caption-serif">${data.photo.caption}</span>
+              <span class="caption-hand">${data.photo.handNote}</span>
+            </figcaption>
+          </figure>
+
+          <div class="reserved-photo-slot is-dual">
+            <div class="reserved-empty-well is-dual">
+              <span class="archival-corner ac-tl"></span>
+              <span class="archival-corner ac-tr"></span>
+              <span class="archival-corner ac-bl"></span>
+              <span class="archival-corner ac-br"></span>
+
+              <div class="reserved-center-emblem is-dual" aria-hidden="true">
+                <svg viewBox="0 0 56 56" fill="none">
+                  <rect x="8" y="14" width="40" height="28" rx="3" stroke="currentColor" stroke-width="1.15" stroke-dasharray="3 3"/>
+                  <circle cx="28" cy="28" r="6.5" stroke="currentColor" stroke-width="1"/>
+                  <path d="M21 14 L24 10 H32 L35 14" stroke="currentColor" stroke-width="1"/>
+                </svg>
+                <span class="reserved-plus-hint">${data.ticketTop} · ${data.ticketBottom}</span>
+              </div>
+            </div>
+            <p class="reserved-official-caption is-dual">«${data.reservedCaption}»</p>
+          </div>
         </div>
       </div>
     `;
