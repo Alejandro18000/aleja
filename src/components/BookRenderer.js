@@ -158,9 +158,17 @@ export class BookRenderer {
           <span class="seal-bottom">${data.stampBottom}</span>
         </div>
 
-        <blockquote class="ex-libris-epigraph">
-          ${data.quote}
-        </blockquote>
+        <figure class="ex-libris-quote-figure">
+          <blockquote class="ex-libris-epigraph">
+            ${data.quote}
+          </blockquote>
+          ${data.quoteAuthor ? `
+            <figcaption class="ex-libris-citation">
+              <cite class="ex-libris-author">— ${data.quoteAuthor}</cite>
+              ${data.quoteMeta ? `<span class="ex-libris-award">${data.quoteMeta}</span>` : ''}
+            </figcaption>
+          ` : ''}
+        </figure>
       </div>
     `;
   }

@@ -666,8 +666,8 @@ html, body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 20px;
-  padding: 36px 18px 46px;
+  gap: 17px;
+  padding: 30px 18px 40px;
 }
 
 .ex-libris-pulse-ornament {
@@ -708,13 +708,52 @@ html, body {
   color: var(--ink-carmine);
 }
 
+.ex-libris-quote-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+}
+
 .ex-libris-epigraph {
   font-family: var(--font-hand-body);
-  font-size: clamp(1.24rem, 1.48vw, 1.38rem);
+  font-size: clamp(1.16rem, 1.38vw, 1.30rem);
   font-weight: 500;
-  line-height: 1.38;
+  line-height: 1.36;
   color: var(--ink-gall-warm);
   max-width: 84%;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.ex-libris-citation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.ex-libris-author {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-carmine);
+}
+
+.ex-libris-award {
+  font-family: var(--font-meta);
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  max-width: 90%;
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
 /* ============================================================
@@ -1837,6 +1876,16 @@ html, body {
   .toc-ch-sub {
     font-size: 0.56rem;
     line-height: 1.12;
+  }
+
+  .ex-libris-layout {
+    gap: 13px;
+    padding: 22px 16px 32px;
+  }
+
+  .ex-libris-epigraph {
+    font-size: 1.08rem;
+    line-height: 1.3;
   }
 
   .layout-tl_br .plate-stage {
