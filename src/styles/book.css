@@ -666,8 +666,8 @@ html, body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 17px;
-  padding: 30px 18px 40px;
+  gap: 15px;
+  padding: 26px 18px 36px;
 }
 
 .ex-libris-pulse-ornament {
@@ -719,11 +719,11 @@ html, body {
 
 .ex-libris-epigraph {
   font-family: var(--font-hand-body);
-  font-size: clamp(1.16rem, 1.38vw, 1.30rem);
+  font-size: clamp(1.04rem, 1.24vw, 1.16rem);
   font-weight: 500;
-  line-height: 1.36;
+  line-height: 1.34;
   color: var(--ink-gall-warm);
-  max-width: 84%;
+  max-width: 82%;
   margin: 0;
   text-wrap: balance;
 }
@@ -1879,13 +1879,13 @@ html, body {
   }
 
   .ex-libris-layout {
-    gap: 13px;
-    padding: 22px 16px 32px;
+    gap: 11px;
+    padding: 18px 16px 26px;
   }
 
   .ex-libris-epigraph {
-    font-size: 1.08rem;
-    line-height: 1.3;
+    font-size: 0.96rem;
+    line-height: 1.28;
   }
 
   .layout-tl_br .plate-stage {
