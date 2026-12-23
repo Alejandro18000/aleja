@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   pageFlip.loadFromHTML(document.querySelectorAll('#flipbook .page'));
-  const totalPages = pageFlip.getPageCount(); // 14 (0 front, 1..12 interior, 13 back)
+  const totalPages = pageFlip.getPageCount(); // 24 (0 front, 1..22 interior, 23 back)
 
   window.addEventListener('pointermove', (e) => {
     const xPct = ((e.clientX / window.innerWidth) * 100).toFixed(1);
@@ -331,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const right = Math.min(left + 1, totalPages - 2);
       if (left === 1) return 'Págs. 01–02 · Índice';
       const ch = chapters.find((c) => c.targetPage === left);
-      return ch ? `Págs. ${String(left).padStart(2, '0')}–${String(right).padStart(2, '0')} · Cap. ${ch.numberRoman}` : `Págs. ${left}–${right}`;
+      return ch ? `Págs. ${String(left).padStart(2, '0')}–${String(right).padStart(2, '0')} · Cap. ${ch.numberRoman}` : `Págs. ${String(left).padStart(2, '0')}–${String(right).padStart(2, '0')}`;
     }
     return `Pág. ${String(pageIndex).padStart(2, '0')} de ${totalPages - 2}`;
   };
@@ -383,8 +383,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (prevBtn) prevBtn.addEventListener('click', () => safeFlipPrev());
   if (nextBtn) nextBtn.addEventListener('click', () => safeFlipNext());
-  if (openTocBtn) openTocBtn.addEventListener('click', () => safeFlipTo(1));
-  if (pageIndicator) pageIndicator.addEventListener('click', () => safeFlipTo(1));
+  if (openTocBtn) openTocBtn.addEventListener('click', () => safeFlipTo(isMobileViewport() ? 2 : 1));
+  if (pageIndicator) pageIndicator.addEventListener('click', () => safeFlipTo(isMobileViewport() ? 2 : 1));
 
   document.addEventListener('keydown', (e) => {
     if (document.querySelector('.lightbox-overlay.active, .folio-desk-overlay.active')) return;

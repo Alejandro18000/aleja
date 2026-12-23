@@ -3018,7 +3018,7 @@ html, body {
   }
 
   /* Acuarelas de fondo como marca de agua suave en páginas de texto e índice */
-  .page-recto .aleja-painted-scene {
+  .has-prose-content .aleja-painted-scene {
     opacity: 0.2 !important;
   }
 
@@ -3226,5 +3226,482 @@ html, body {
 @media (max-width: 560px) {
   .nav-btn-text {
     display: none !important;
+  }
+}
+
+/* ============================================================
+   EXPANSIÓN 22 PÁGINAS & TIPOGRAFÍA AMPLIADA (ALEJA)
+   ============================================================ */
+
+/* Mejor aprovechamiento del papel algodón en escritorio */
+@media (min-width: 861px) {
+  .page-verso .editorial-sheet {
+    padding: 22px 28px 16px 22px;
+  }
+  .page-recto .editorial-sheet {
+    padding: 22px 22px 16px 28px;
+  }
+}
+
+/* Nueva escala tipográfica ampliada y legible (+22% a +45%) */
+.prose-chapter-heading {
+  font-size: clamp(1.2rem, 1.5vw, 1.42rem);
+  line-height: 1.24;
+}
+
+.prose-title-group.is-continuation {
+  margin-top: 2px;
+  margin-bottom: 9px;
+}
+
+.prose-title-group.is-continuation.is-centered {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.prose-title-group.is-continuation.is-centered .aleja-ink-divider {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.prose-cont-kicker {
+  display: block;
+  font-family: var(--font-meta);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-carmine);
+  margin-bottom: 3px;
+}
+
+.aleja-ink-divider.is-thin {
+  width: 86px;
+  height: 8px;
+  margin-top: 2px;
+}
+
+.prose-paragraph {
+  font-size: clamp(1.16rem, 1.34vw, 1.3rem);
+  line-height: 1.37;
+  margin-bottom: 11px;
+}
+
+.prose-editorial-layout.is-split-letter .prose-paragraph {
+  font-size: clamp(1.1rem, 1.22vw, 1.21rem);
+  line-height: 1.31;
+  margin-bottom: 8.5px;
+}
+
+.prose-editorial-layout.is-dense-split .prose-paragraph {
+  font-size: clamp(1.03rem, 1.14vw, 1.14rem);
+  line-height: 1.26;
+  margin-bottom: 6.5px;
+}
+
+.prose-closing-signature {
+  margin-top: 9px;
+  font-size: clamp(1.14rem, 1.28vw, 1.24rem);
+  line-height: 1.24;
+}
+
+.prose-closing-signature.is-centered {
+  text-align: center;
+}
+
+/* Resetear estilos heredados en páginas cuya función cambió al expandir a 22 */
+.page-num-10 .art-wrap-left,
+.page-num-10 .art-wrap-right,
+.page-num-15 .art-wrap-left,
+.page-num-15 .art-wrap-right,
+.page-num-17 .art-wrap-left,
+.page-num-17 .art-wrap-right {
+  width: 0 !important;
+}
+
+.page-num-10 .plate-stage {
+  padding: 12px 6px 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-num-15 .sheet-folio-bar {
+  justify-content: flex-start;
+}
+
+.page-num-17 .sheet-folio-bar {
+  justify-content: center;
+}
+
+.page-num-15 .plate-stage,
+.page-num-17 .plate-stage,
+.page-num-20 .plate-stage {
+  padding: 12px 6px 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-num-15 .plate-top-meta,
+.page-num-17 .plate-top-meta,
+.page-num-20 .plate-top-meta {
+  max-width: 58%;
+}
+
+/* Pág. 09: Cartica cont. (aleja_cartica_cont.webp, TL grapes + BR candle) */
+.page-num-9 .art-wrap-left {
+  width: 35%;
+  shape-outside: polygon(0 0, 82% 0, 100% 20%, 36% 29%, 0 31%);
+}
+.page-num-9 .art-wrap-right {
+  width: 31%;
+  shape-outside: polygon(100% 79%, 0 84%, 0 100%, 100% 100%);
+}
+
+/* Pág. 11: Nav25 P1+P2 (aleja_nav25_p1.webp, TL holly + BR sketchbook/cookies) */
+.page-num-11 .art-wrap-left {
+  width: 36%;
+  shape-outside: polygon(0 0, 100% 0, 88% 20%, 62% 30%, 0 31%);
+}
+.page-num-11 .art-wrap-right {
+  width: 34%;
+  shape-outside: polygon(100% 74%, 46% 79%, 0 85%, 0 100%, 100% 100%);
+}
+
+/* Pág. 12: Nav25 P3+P4+P5 (aleja_nav25_recto.webp, movido de antigua Pág. 10) */
+.page-num-12 .art-wrap-right {
+  width: 42%;
+  shape-outside: polygon(6% 0, 100% 0, 100% 40%, 60% 34%, 40% 24%, 2% 14%);
+}
+.page-num-12 .art-wrap-left {
+  width: 46%;
+  shape-outside: polygon(0 69%, 94% 72%, 100% 84%, 98% 100%, 0 100%);
+}
+
+/* Pág. 14: 14 de abril de 2026 (aleja_cumple_recto.webp, movido de antigua Pág. 12) */
+.page-num-14 .art-wrap-right {
+  width: 46%;
+  shape-outside: polygon(4% 0, 100% 0, 100% 48%, 66% 42%, 44% 26%, 12% 16%);
+}
+.page-num-14 .art-wrap-left {
+  width: 44%;
+  shape-outside: polygon(0 58%, 46% 62%, 78% 74%, 100% 86%, 100% 100%, 0 100%);
+}
+.page-num-14 .prose-closing-signature {
+  text-align: right;
+  padding-right: 10px;
+}
+
+/* Pág. 15: Díptico polaroid Tus logros y tus risas (movido de antigua Pág. 13) */
+.page-num-15 .instant-polaroid.pol-a {
+  align-self: flex-start;
+  margin-left: 14px;
+  transform: rotate(-2deg);
+}
+.page-num-15 .instant-polaroid.pol-b {
+  align-self: flex-end;
+  margin-right: 14px;
+  margin-top: -18px;
+  transform: rotate(2.2deg);
+}
+
+/* Pág. 16: El orgullo de verte crecer (aleja_page_10.webp, movido de antigua Pág. 14) */
+.page-num-16 .art-wrap-right {
+  width: 46%;
+  shape-outside: polygon(8% 0, 100% 0, 100% 42%, 64% 36%, 50% 24%, 18% 12%);
+}
+.page-num-16 .art-wrap-left {
+  width: 46%;
+  shape-outside: polygon(0 60%, 50% 66%, 60% 76%, 100% 86%, 100% 100%, 0 100%);
+}
+
+/* Pág. 18: Navidad 2026 P1+P2 (aleja_page_08.webp, movido de antigua Pág. 16) */
+.page-num-18 .art-wrap-right {
+  width: 46%;
+  shape-outside: polygon(6% 0, 100% 0, 100% 42%, 66% 36%, 52% 24%, 14% 14%);
+}
+.page-num-18 .art-wrap-left {
+  width: 46%;
+  shape-outside: polygon(0 58%, 42% 64%, 64% 74%, 100% 84%, 100% 100%, 0 100%);
+}
+.page-num-18 .prose-chapter-heading {
+  max-width: 56%;
+  font-size: clamp(1.16rem, 1.44vw, 1.36rem);
+}
+
+/* Pág. 21: Las aventuras que nos faltan (aleja_gouache_05.webp, movido de antigua Pág. 18) */
+.page-num-21 .prose-chapter-heading {
+  font-size: clamp(1.1rem, 1.32vw, 1.24rem);
+  max-width: 46%;
+}
+.page-num-21 .art-wrap-right {
+  width: 50%;
+  shape-outside: polygon(0 0, 100% 0, 100% 46%, 56% 40%, 38% 26%, 6% 12%);
+}
+.page-num-21 .art-wrap-left {
+  width: 48%;
+  shape-outside: polygon(0 54%, 38% 60%, 62% 72%, 96% 84%, 100% 100%, 0 100%);
+}
+.page-num-21 .prose-closing-signature {
+  text-align: right;
+  padding-right: 10px;
+}
+
+/* Pág. 19: Foto polaroid + cierre Navidad 2026 (aleja_nav26_cont.webp, TL+BR compactos) */
+.photo-prose-closing-layout {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 26px 20px;
+}
+
+.photo-prose-polaroid {
+  width: min(62%, 228px);
+  transform: rotate(-1.5deg);
+  margin: 2px auto 0;
+}
+
+.photo-prose-polaroid .polaroid-window .archival-img {
+  aspect-ratio: 3 / 3.4;
+  max-height: clamp(150px, 24vh, 198px);
+}
+
+.photo-prose-copy {
+  max-width: 88%;
+  text-align: center;
+}
+
+.photo-prose-p {
+  text-align: center;
+  font-size: clamp(1.14rem, 1.28vw, 1.26rem);
+  line-height: 1.34;
+  margin-bottom: 8px;
+}
+
+/* Pág. 22: Colofón con polaroid aleja_photo_10.webp (aleja_colophon.webp, TR+BL compactos) */
+.colophon-closing-layout.is-aleja-colophon {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 18px 26px 22px;
+}
+
+.colophon-polaroid {
+  width: min(58%, 216px);
+  transform: rotate(1.6deg);
+  margin: 2px auto 2px;
+}
+
+.colophon-polaroid .polaroid-window .archival-img {
+  aspect-ratio: 3 / 3.3;
+  max-height: clamp(148px, 23vh, 192px);
+}
+
+.colophon-page-kicker {
+  font-family: var(--font-meta);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--ink-carmine);
+}
+
+.colophon-page-monogram {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 2.5vw, 2.3rem);
+  font-weight: 500;
+  color: var(--ink-gall-dark);
+  line-height: 1;
+}
+
+.colophon-page-rule {
+  width: 58px;
+  height: 1px;
+  background: rgba(141, 51, 71, 0.42);
+}
+
+.colophon-page-dedication {
+  font-family: var(--font-hand-body);
+  font-size: clamp(1.12rem, 1.3vw, 1.24rem);
+  line-height: 1.28;
+  color: var(--ink-gall-warm);
+  max-width: 84%;
+}
+
+.colophon-page-year {
+  font-family: var(--font-meta);
+  font-size: 0.5rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+}
+
+/* Escritorio compacto (1280×700) */
+@media (max-height: 790px) and (min-width: 861px) {
+  /* Despejar flores superiores derechas del Índice en 1280×700 */
+  .page-num-2 .toc-editorial-item:nth-child(1) { padding-right: 158px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(2) { padding-right: 164px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(3) { padding-right: 138px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(4) { padding-right: 112px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(5) { padding-right: 88px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(6) { padding-right: 54px !important; }
+  .page-verso .editorial-sheet {
+    padding: 16px 24px 12px 18px;
+  }
+  .page-recto .editorial-sheet {
+    padding: 16px 18px 12px 24px;
+  }
+  .prose-chapter-heading,
+  .page-num-18 .prose-chapter-heading,
+  .page-num-21 .prose-chapter-heading {
+    font-size: 1.08rem;
+  }
+  .prose-paragraph {
+    font-size: 1.06rem;
+    line-height: 1.3;
+    margin-bottom: 7.5px;
+  }
+  .prose-editorial-layout.is-split-letter .prose-paragraph {
+    font-size: 0.99rem;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .prose-editorial-layout.is-dense-split .prose-paragraph {
+    font-size: 0.92rem;
+    line-height: 1.2;
+    margin-bottom: 5px;
+  }
+  .prose-closing-signature {
+    font-size: 1.02rem;
+    margin-top: 6px;
+  }
+  .photo-prose-closing-layout,
+  .colophon-closing-layout.is-aleja-colophon {
+    gap: 7px;
+    padding: 10px 20px 14px;
+  }
+  .photo-prose-polaroid {
+    width: min(56%, 194px);
+  }
+  .photo-prose-polaroid .polaroid-window .archival-img {
+    max-height: 146px;
+  }
+  .photo-prose-p {
+    font-size: 1.02rem;
+    line-height: 1.26;
+  }
+  .colophon-polaroid {
+    width: min(54%, 184px);
+  }
+  .colophon-polaroid .polaroid-window .archival-img {
+    max-height: 138px;
+  }
+  .page-num-15 .instant-polaroid.pol-b {
+    margin-top: -12px;
+  }
+}
+
+/* Despejar folios superiores en escritorio normal (1440×900) */
+@media (min-width: 861px) {
+  .page-num-2 .toc-editorial-item:nth-child(1) { padding-right: 154px; }
+  .page-num-2 .toc-editorial-item:nth-child(2) { padding-right: 158px; }
+  .page-num-2 .toc-editorial-item:nth-child(3) { padding-right: 130px; }
+}
+
+/* Móvil y tablet (<= 860px) */
+@media (max-width: 860px) {
+  .page-num-1 .aleja-painted-scene {
+    opacity: 0.25 !important;
+  }
+  .prose-chapter-heading,
+  .page-num-18 .prose-chapter-heading,
+  .page-num-21 .prose-chapter-heading {
+    max-width: 100%;
+    font-size: 1.12rem;
+    line-height: 1.2;
+  }
+  .prose-paragraph {
+    font-size: 1.02rem;
+    line-height: 1.32;
+    margin-bottom: 8px;
+  }
+  .prose-editorial-layout.is-split-letter .prose-paragraph {
+    font-size: 0.96rem;
+    line-height: 1.28;
+    margin-bottom: 6px;
+  }
+  .prose-editorial-layout.is-dense-split .prose-paragraph {
+    font-size: 0.9rem;
+    line-height: 1.23;
+    margin-bottom: 5px;
+  }
+  .prose-closing-signature {
+    font-size: 1.02rem;
+    margin-top: 6px;
+  }
+  .page-num-15 .instant-polaroid.pol-a,
+  .page-num-15 .instant-polaroid.pol-b {
+    align-self: center;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+  }
+  .page-num-15 .instant-polaroid.pol-b {
+    margin-top: -6px;
+  }
+  .photo-prose-closing-layout,
+  .colophon-closing-layout.is-aleja-colophon {
+    padding: 8px 10px 8px;
+    gap: 8px;
+  }
+  .photo-prose-polaroid {
+    width: min(64%, 206px);
+  }
+  .photo-prose-polaroid .polaroid-window .archival-img {
+    max-height: 162px;
+  }
+  .photo-prose-p {
+    font-size: 0.98rem;
+    line-height: 1.28;
+  }
+  .colophon-polaroid {
+    width: min(62%, 198px);
+  }
+  .colophon-polaroid .polaroid-window .archival-img {
+    max-height: 156px;
+  }
+}
+
+/* Móvil compacto (375×667) */
+@media (max-width: 860px) and (max-height: 700px) {
+  .prose-paragraph {
+    font-size: 0.94rem;
+    line-height: 1.28;
+    margin-bottom: 6px;
+  }
+  .prose-editorial-layout.is-split-letter .prose-paragraph {
+    font-size: 0.89rem;
+    line-height: 1.23;
+    margin-bottom: 5px;
+  }
+  .prose-editorial-layout.is-dense-split .prose-paragraph {
+    font-size: 0.84rem;
+    line-height: 1.19;
+    margin-bottom: 4px;
+  }
+  .photo-prose-polaroid .polaroid-window .archival-img,
+  .colophon-polaroid .polaroid-window .archival-img {
+    max-height: 120px;
+  }
+  .photo-prose-p {
+    font-size: 0.92rem;
+    line-height: 1.24;
+  }
+  .colophon-page-monogram {
+    font-size: 1.65rem;
   }
 }

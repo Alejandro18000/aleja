@@ -94,7 +94,8 @@ export class BookRenderer {
     const sideClass = data.side === 'verso' ? 'page-verso' : 'page-recto';
     const parchmentClass = `parchment-${data.parchmentVariant || 'a'}`;
     const layoutClass = `layout-${data.gouacheLayout || 'tr_bl'}`;
-    page.className = `page page-cotton page-parchment ${sideClass} ${parchmentClass} ${layoutClass} page-num-${data.pageNumber} tpl-${data.type}`;
+    const hasProseClass = ['chapter_prose', 'table_of_contents', 'photo_prose_closing', 'colophon_closing'].includes(data.type) ? 'has-prose-content' : '';
+    page.className = `page page-cotton page-parchment ${sideClass} ${parchmentClass} ${layoutClass} ${hasProseClass} page-num-${data.pageNumber} tpl-${data.type}`;
     page.setAttribute('data-page-num', data.pageNumber);
 
     let bodyHtml = '';
@@ -125,6 +126,12 @@ export class BookRenderer {
         break;
       case 'chapter_prose':
         bodyHtml = this.renderChapterProse(data);
+        break;
+      case 'photo_prose_closing':
+        bodyHtml = this.renderPhotoProseClosing(data);
+        break;
+      case 'colophon_closing':
+        bodyHtml = this.renderColophonClosing(data);
         break;
       default:
         bodyHtml = `<div class="editorial-sheet"></div>`;
@@ -425,8 +432,9 @@ export class BookRenderer {
   }
 
   renderChapterProse(data) {
+    const isCont = Boolean(data.isContinuation);
     const paragraphsHtml = data.paragraphs.map((text, idx) => {
-      const cls = idx === 0
+      const cls = (idx === 0 && !isCont)
         ? 'prose-paragraph has-dropcap'
         : `prose-paragraph${idx === 1 ? ' is-second-para' : ''}`;
       return `<p class="${cls}">${text}</p>`;
@@ -434,13 +442,21 @@ export class BookRenderer {
 
     const compactClass = data.isCompactProse ? 'is-compact-prose' : '';
     const denseClass = data.isDenseLetter ? 'is-dense-letter' : '';
+    const splitClass = data.isSplitLetter ? 'is-split-letter' : '';
+    const denseSplitClass = data.isDenseSplit ? 'is-dense-split' : '';
+    const contClass = isCont ? 'is-continuation-page' : '';
 
-    return `
-      <article class="prose-editorial-layout ${compactClass} ${denseClass}">
-        <div class="prose-flow-wrap">
-          <div class="art-wrap-left" aria-hidden="true"></div>
-          <div class="art-wrap-right" aria-hidden="true"></div>
-
+    const headerHtml = isCont
+      ? `
+          <div class="prose-title-group is-continuation">
+            <span class="prose-cont-kicker">${data.roman} · ${data.title}</span>
+            <div class="aleja-ink-divider is-thin" aria-hidden="true">
+              <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
+                <path d="M2 7 Q30 5.5, 58 6.5 T108 6" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.48"/>
+              </svg>
+            </div>
+          </div>`
+      : `
           <div class="prose-title-group">
             <h2 class="prose-chapter-heading"><span class="prose-roman-inline">${data.roman} ·</span> ${data.title}</h2>
             <div class="aleja-ink-divider" aria-hidden="true">
@@ -449,12 +465,76 @@ export class BookRenderer {
                 <path d="M12 9.2 Q36 7.8, 66 8.4" stroke="currentColor" stroke-width="0.65" stroke-linecap="round" opacity="0.32"/>
               </svg>
             </div>
-          </div>
+          </div>`;
+
+    return `
+      <article class="prose-editorial-layout ${compactClass} ${denseClass} ${splitClass} ${denseSplitClass} ${contClass}">
+        <div class="prose-flow-wrap">
+          <div class="art-wrap-left" aria-hidden="true"></div>
+          <div class="art-wrap-right" aria-hidden="true"></div>
+
+          ${headerHtml}
 
           ${paragraphsHtml}
           ${data.closingSign ? `<p class="prose-closing-signature">${data.closingSign}</p>` : ''}
         </div>
       </article>
+    `;
+  }
+
+  renderPhotoProseClosing(data) {
+    const objPos = data.photo.objectPos || '50% 34%';
+    const paragraphsHtml = data.paragraphs.map((text) => `<p class="prose-paragraph photo-prose-p">${text}</p>`).join('');
+    return `
+      <div class="photo-prose-closing-layout">
+        <div class="prose-title-group is-continuation is-centered">
+          <span class="prose-cont-kicker">${data.roman} · ${data.title}</span>
+          <div class="aleja-ink-divider is-thin" aria-hidden="true">
+            <svg viewBox="0 0 110 12" fill="none" preserveAspectRatio="none">
+              <path d="M2 7 Q30 5.5, 58 6.5 T108 6" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.48"/>
+            </svg>
+          </div>
+        </div>
+
+        <figure class="instant-polaroid photo-prose-polaroid clean-photo-frame" data-full-img="${data.photo.src}" data-caption="${data.photo.caption}">
+          <span class="washi-strip washi-sage" aria-hidden="true"></span>
+          <div class="polaroid-window">
+            <img src="${data.photo.src}" alt="${data.photo.caption}" class="archival-img" style="object-position: ${objPos};" loading="eager" />
+            <div class="photo-emulsion-sheen"></div>
+            <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
+          </div>
+          <figcaption class="polaroid-hand-caption">${data.photo.handNote}</figcaption>
+        </figure>
+
+        <div class="photo-prose-copy">
+          ${paragraphsHtml}
+          ${data.closingSign ? `<p class="prose-closing-signature is-centered">${data.closingSign}</p>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  renderColophonClosing(data) {
+    const objPos = data.photo.objectPos || '50% 38%';
+    return `
+      <div class="colophon-closing-layout is-aleja-colophon">
+        <span class="colophon-page-kicker">${data.kicker}</span>
+
+        <figure class="instant-polaroid colophon-polaroid clean-photo-frame" data-full-img="${data.photo.src}" data-caption="${data.photo.caption}">
+          <span class="washi-strip washi-blush" aria-hidden="true"></span>
+          <div class="polaroid-window">
+            <img src="${data.photo.src}" alt="${data.photo.caption}" class="archival-img" style="object-position: ${objPos};" loading="eager" />
+            <div class="photo-emulsion-sheen"></div>
+            <span class="photo-magnify-pill" aria-hidden="true">Ampliar</span>
+          </div>
+          <figcaption class="polaroid-hand-caption">${data.photo.handNote}</figcaption>
+        </figure>
+
+        <strong class="colophon-page-monogram">${data.monogram}</strong>
+        <div class="colophon-page-rule" aria-hidden="true"></div>
+        <p class="colophon-page-dedication">${data.dedication}</p>
+        <span class="colophon-page-year">${data.yearStamp}</span>
+      </div>
     `;
   }
 }
