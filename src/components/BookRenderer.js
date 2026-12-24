@@ -444,6 +444,7 @@ export class BookRenderer {
     const denseClass = data.isDenseLetter ? 'is-dense-letter' : '';
     const splitClass = data.isSplitLetter ? 'is-split-letter' : '';
     const denseSplitClass = data.isDenseSplit ? 'is-dense-split' : '';
+    const airyClass = data.isAiryProse ? 'is-airy-prose' : '';
     const contClass = isCont ? 'is-continuation-page' : '';
 
     const headerHtml = isCont
@@ -468,7 +469,7 @@ export class BookRenderer {
           </div>`;
 
     return `
-      <article class="prose-editorial-layout ${compactClass} ${denseClass} ${splitClass} ${denseSplitClass} ${contClass}">
+      <article class="prose-editorial-layout ${compactClass} ${denseClass} ${splitClass} ${denseSplitClass} ${airyClass} ${contClass}">
         <div class="prose-flow-wrap">
           <div class="art-wrap-left" aria-hidden="true"></div>
           <div class="art-wrap-right" aria-hidden="true"></div>

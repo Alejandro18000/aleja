@@ -3705,3 +3705,51 @@ html, body {
     font-size: 1.65rem;
   }
 }
+
+
+/* ============================================================
+   BLINDAJE FLUIDO min(vw, vh) CONTRA ZONA MUERTA 791px–899px (ALEJA)
+   ============================================================ */
+@media (min-width: 861px) {
+  .page-verso .editorial-sheet {
+    padding: clamp(14px, 2.2vh, 22px) clamp(20px, 2.1vw, 28px) clamp(10px, 1.8vh, 16px) clamp(16px, 1.8vw, 22px);
+  }
+  .page-recto .editorial-sheet {
+    padding: clamp(14px, 2.2vh, 22px) clamp(16px, 1.8vw, 22px) clamp(10px, 1.8vh, 16px) clamp(20px, 2.1vw, 28px);
+  }
+
+  .prose-chapter-heading {
+    font-size: clamp(1.06rem, min(1.42vw, 2.35vh), 1.38rem) !important;
+    line-height: 1.22 !important;
+  }
+
+  .prose-paragraph {
+    font-size: clamp(0.98rem, min(1.26vw, 2.15vh), 1.24rem) !important;
+    line-height: 1.34 !important;
+    margin-bottom: clamp(6px, 1.1vh, 11px) !important;
+  }
+
+  .prose-editorial-layout.is-airy-prose .prose-paragraph {
+    font-size: clamp(1.06rem, min(1.34vw, 2.28vh), 1.32rem) !important;
+    line-height: 1.39 !important;
+    margin-bottom: clamp(8px, 1.4vh, 13px) !important;
+  }
+
+  .prose-editorial-layout.is-split-letter .prose-paragraph {
+    font-size: clamp(0.96rem, min(1.20vw, 2.06vh), 1.18rem) !important;
+    line-height: 1.30 !important;
+    margin-bottom: clamp(5px, 0.95vh, 9px) !important;
+  }
+
+  .prose-editorial-layout.is-dense-split .prose-paragraph {
+    font-size: clamp(0.92rem, min(1.12vw, 1.92vh), 1.12rem) !important;
+    line-height: 1.25 !important;
+    margin-bottom: clamp(4px, 0.75vh, 7px) !important;
+  }
+
+  .prose-closing-signature {
+    font-size: clamp(1.00rem, min(1.22vw, 2.10vh), 1.20rem) !important;
+    line-height: 1.24 !important;
+    margin-top: clamp(6px, 1.1vh, 10px) !important;
+  }
+}
