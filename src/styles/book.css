@@ -3753,3 +3753,222 @@ html, body {
     margin-top: clamp(6px, 1.1vh, 10px) !important;
   }
 }
+
+/* ============================================================
+   CAPÍTULO VIII · FIN DE AÑO 2026–2027 (PÁGS. 20–26, 26 PÁGINAS)
+   ============================================================ */
+
+/* Pág. 02 TOC para 9 capítulos */
+@media (min-width: 861px) {
+  .page-num-2 .toc-kinfolk-layout {
+    padding-top: clamp(16px, 3.6vh, 38px) !important;
+    padding-bottom: clamp(58px, 9.6vh, 84px) !important;
+    gap: clamp(1px, 0.25vh, 2.5px) !important;
+  }
+  .page-num-2 .toc-editorial-item {
+    padding-top: clamp(1px, 0.2vh, 2px) !important;
+    padding-bottom: clamp(1px, 0.2vh, 2px) !important;
+  }
+  .page-num-2 .toc-ch-name {
+    font-size: clamp(0.88rem, min(1.06vw, 1.72vh), 1.06rem) !important;
+    line-height: 1.06 !important;
+  }
+  .page-num-2 .toc-ch-sub {
+    font-size: clamp(0.49rem, min(0.56vw, 0.92vh), 0.56rem) !important;
+    line-height: 1.05 !important;
+  }
+  .page-num-2 .toc-editorial-item:nth-child(1) { padding-right: 162px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(2) { padding-right: 166px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(3) { padding-right: 138px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(4) { padding-right: 112px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(5) { padding-right: 88px !important; }
+  .page-num-2 .toc-editorial-item:nth-child(6) { padding-right: 54px !important; }
+}
+
+@media (max-height: 790px) and (min-width: 861px) {
+  .page-num-2 .toc-kinfolk-layout {
+    padding-top: 14px !important;
+    padding-bottom: 72px !important;
+    gap: 1px !important;
+  }
+  .page-num-2 .toc-ch-name {
+    font-size: 0.84rem !important;
+    line-height: 1.03 !important;
+  }
+  .page-num-2 .toc-ch-sub {
+    font-size: 0.46rem !important;
+    line-height: 1.03 !important;
+  }
+}
+
+/* Resetear reglas heredadas de antiguas Págs. 20/21/22 ahora ocupadas por Fin de Año */
+.page-num-20 .art-wrap-left,
+.page-num-20 .art-wrap-right,
+.page-num-23 .art-wrap-left,
+.page-num-23 .art-wrap-right,
+.page-num-24 .art-wrap-left,
+.page-num-24 .art-wrap-right,
+.page-num-26 .art-wrap-left,
+.page-num-26 .art-wrap-right {
+  width: 0 !important;
+}
+
+.page-num-20 .plate-top-meta,
+.page-num-23 .plate-top-meta {
+  background: rgba(247, 240, 228, 0.90);
+  padding: 4px 12px;
+  border-radius: 3px;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  justify-content: center !important;
+  text-align: center !important;
+  align-self: center;
+}
+
+.page-num-20 .aleja-letter-stage {
+  padding: 14px 0 18px;
+  justify-content: center;
+}
+
+/* Pág. 21: Fin de Año P1+P2 (aleja_fin26_p1: TL fuegos + BR sobre lacrado) */
+.page-num-21 .prose-chapter-heading {
+  max-width: 100% !important;
+}
+.page-num-21 .prose-closing-signature {
+  text-align: left;
+  padding-right: 0;
+}
+@media (min-width: 861px) {
+  .page-num-21 .art-wrap-left {
+    width: 44% !important;
+    shape-outside: polygon(0 0, 100% 0, 92% 16%, 56% 28%, 26% 39%, 0 40%) !important;
+  }
+  .page-num-21 .art-wrap-right {
+    width: 50% !important;
+    shape-outside: polygon(100% 62%, 74% 68%, 42% 78%, 4% 88%, 0 100%, 100% 100%) !important;
+  }
+
+  /* Pág. 22: Fin de Año P3 + firma (aleja_fin26_p2: TR estrellas + BL copas y llave) */
+  .page-num-22 .art-wrap-right {
+    width: 44% !important;
+    shape-outside: polygon(4% 0, 100% 0, 100% 38%, 62% 32%, 38% 24%, 0 12%) !important;
+  }
+  .page-num-22 .art-wrap-left {
+    width: 48% !important;
+    shape-outside: polygon(0 62%, 44% 68%, 82% 82%, 100% 94%, 100% 100%, 0 100%) !important;
+  }
+}
+.page-num-22 .prose-closing-signature {
+  text-align: right;
+  padding-right: 12px;
+}
+
+/* Pág. 23: díptico polaroid Fin de Año (mismo patrón elegante que Pág. 15) */
+.page-num-23 .diptych-polaroid-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 4px 12px;
+}
+.page-num-23 .instant-polaroid {
+  width: min(64%, 222px);
+  max-width: none;
+  padding: 6px 6px 9px;
+}
+.page-num-23 .instant-polaroid.pol-a {
+  align-self: flex-start;
+  margin-left: 14px;
+  transform: rotate(-2deg);
+}
+.page-num-23 .instant-polaroid.pol-b {
+  align-self: flex-end;
+  margin-right: 14px;
+  margin-top: -16px;
+  transform: rotate(2.2deg);
+}
+.page-num-23 .polaroid-window {
+  height: clamp(134px, 21vh, 174px);
+  aspect-ratio: auto;
+  overflow: hidden;
+}
+.page-num-23 .polaroid-window .archival-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+}
+.page-num-23 .polaroid-hand-caption {
+  margin-top: 5px;
+  font-size: 0.92rem;
+}
+
+/* Reglas trasladadas desde antiguas Págs. 20, 21 y 22 -> Págs. 24, 25 y 26 */
+.page-num-24 .plate-stage {
+  padding: 12px 6px 10px;
+  justify-content: center;
+  align-items: center;
+}
+.page-num-24 .plate-top-meta {
+  max-width: 58%;
+}
+
+.page-num-25 .prose-chapter-heading {
+  font-size: clamp(1.1rem, 1.32vw, 1.24rem);
+  max-width: 46%;
+}
+@media (min-width: 861px) {
+  .page-num-25 .art-wrap-right {
+    width: 50% !important;
+    shape-outside: polygon(0 0, 100% 0, 100% 46%, 56% 40%, 38% 26%, 6% 12%) !important;
+  }
+  .page-num-25 .art-wrap-left {
+    width: 48% !important;
+    shape-outside: polygon(0 54%, 38% 60%, 62% 72%, 96% 84%, 100% 100%, 0 100%) !important;
+  }
+}
+.page-num-25 .prose-closing-signature {
+  text-align: right;
+  padding-right: 10px;
+}
+
+@media (max-height: 790px) and (min-width: 861px) {
+  .page-num-23 .instant-polaroid {
+    width: min(58%, 194px);
+    padding: 5px 5px 8px;
+  }
+  .page-num-23 .polaroid-window {
+    height: 136px;
+  }
+  .page-num-23 .instant-polaroid.pol-b {
+    margin-top: -12px;
+  }
+  .page-num-25 .prose-chapter-heading {
+    font-size: 1.08rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .page-num-23 .diptych-polaroid-stage {
+    gap: 4px;
+    padding: 4px 0 4px;
+  }
+  .page-num-23 .instant-polaroid {
+    width: min(64%, 202px);
+    align-self: center !important;
+    margin: 0 !important;
+    padding: 5px 5px 7px;
+  }
+  .page-num-23 .instant-polaroid.pol-b {
+    margin-top: -4px !important;
+  }
+  .page-num-23 .polaroid-window {
+    height: clamp(112px, 19vh, 148px);
+  }
+  .page-num-25 .prose-chapter-heading {
+    max-width: 100%;
+    font-size: 1.12rem;
+  }
+}
